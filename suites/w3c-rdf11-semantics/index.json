@@ -537,6 +537,7 @@
           "sha256": "05db9fffe2825157e9b23db541f0f625d5bc1675962775d75c4e9e378ce4a839",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -559,6 +560,7 @@
           "sha256": "424e8eebcf0cdf2f53fc83e9e6ad441857f2ebe6d0d58250714c765c653c94c7",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -614,6 +616,7 @@
           "sha256": "49a7a5844cbf0d7dabf4a899fab4bbdd30610df0260678971a79274be6525685",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -636,6 +639,7 @@
           "sha256": "e27455a5a03316d9b0602d36e2f5b08fbbc8ceed426b46f65f254712ec0e6dc5",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -691,6 +695,7 @@
           "sha256": "d1fac0b93e34e665ee08150292854a96786188a0b810e30e6d84b288fb0b2739",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -713,6 +718,7 @@
           "sha256": "e27455a5a03316d9b0602d36e2f5b08fbbc8ceed426b46f65f254712ec0e6dc5",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -768,6 +774,7 @@
           "sha256": "42da9239a02b7a90965c827651dcbe58603e030e157267209a4e0596cea2f5fe",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -790,6 +797,7 @@
           "sha256": "e9075f315500908c0df607bcd036c5d8e1a48de98e5d7da4f9a207740a21e89a",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -845,6 +853,7 @@
           "sha256": "1d3ad7ed120860d6056f54fae97d82f4ee8bc4917b379318beeae071ad03cb8f",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -867,6 +876,7 @@
           "sha256": "4fb329d1d009094fd8ceb4e93568ca8d6a3fcd6b8af4aa084deb9f8d93d2ad9b",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -922,6 +932,7 @@
           "sha256": "bdc5a903fb2891b5a089d2c26b200faa7ec7b9fe11596eed00f54383c47e64d5",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -944,6 +955,7 @@
           "sha256": "02a0a6879d94b4dbb446ea2ec7283318b16f81d3e96c384da08bc0172eca5727",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -999,6 +1011,7 @@
           "sha256": "bdc5a903fb2891b5a089d2c26b200faa7ec7b9fe11596eed00f54383c47e64d5",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1021,6 +1034,7 @@
           "sha256": "54b239204f6a326e70799a1b07bd2f9cd6eaf0e9fb0e665695064e9461bc775b",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1076,6 +1090,7 @@
           "sha256": "38a48ff83e8d77c4792593c54b29c8782d4755ebad9924cbaad843d5d2c3a70e",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1098,6 +1113,7 @@
           "sha256": "05e26ff551dcb661f63745d6213a5f03e5ae637079ffa25062f5e5519dd40174",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1153,6 +1169,7 @@
           "sha256": "fde03ffbfb401fdc9fb7fbfe655840de76157d469a25d5bf131c898df47a8812",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1175,6 +1192,7 @@
           "sha256": "781c6b81143cda7a7a6d1df469a263b75d946a7b82adb403fe2e055b19857260",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1228,6 +1246,7 @@
           "sha256": "df24269f1725912c00cb54ac6988c90065769433d3bb9a1ebcc5fae70bd62533",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1250,6 +1269,7 @@
           "sha256": "fdb1d763cb0ce5c706a7f4f3fd043d2de184fabf10e41ab4735c206bf7a9a4d0",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1306,6 +1326,7 @@
           "sha256": "8481679f07a43dd8f09608ca5f6f6568ec054866458d72f1d1a3560cd494be13",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1328,6 +1349,7 @@
           "sha256": "0ca1c43c04d08b4d4ad1cf930a574246d750199008e9c95bd262b6ce3f8326c9",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1383,6 +1405,7 @@
           "sha256": "a281172eba97a43e18fc298ca32cddb9332055b345ac8a10a0bf8ab4a5cf0b2e",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1405,6 +1428,7 @@
           "sha256": "da0d910e23c04d8ff5f0b470d3b381a033f87f150dd431f4e956206d6381a9ce",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1458,6 +1482,7 @@
           "sha256": "da0d910e23c04d8ff5f0b470d3b381a033f87f150dd431f4e956206d6381a9ce",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1480,6 +1505,7 @@
           "sha256": "a281172eba97a43e18fc298ca32cddb9332055b345ac8a10a0bf8ab4a5cf0b2e",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1827,6 +1853,7 @@
           "sha256": "38f0d1ab8f87686140aedfc613430146f67ccad11707d2b7ba783e056dbb465d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1849,6 +1876,7 @@
           "sha256": "acf9f98f175d46058a19bb563011dc90a2c52a0aa557914b97499be48ff6746b",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1902,6 +1930,7 @@
           "sha256": "0839e0c9d00336fea3a58b36f59f287f52832e117d47403dc77b496058f1da88",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1924,6 +1953,7 @@
           "sha256": "9ff8412345a6caad55cc6d8e2c48dfb270ceef11cbbec4b1c1d26820693771fd",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1977,6 +2007,7 @@
           "sha256": "1c0ef6dd2a4a5bcb0f1705d1fc685907bfc1aa016cff2597ec9fe814d8a1875b",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -1999,6 +2030,7 @@
           "sha256": "ba72339e79caee20139ef12b96f0ad3742d5707def7592a564965659131305c1",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2133,6 +2165,7 @@
           "sha256": "0c6fa511398d7304a1b339aa366d8660e111592a6b1cb0d1f5425e1e4df87fb6",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2195,6 +2228,7 @@
           "sha256": "fd2a36ced71d5372b272082e9903b8127da6e0906c07aa9b0880c43d5c6c3310",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2540,6 +2574,7 @@
           "sha256": "b61468311999f7aee01886e0e1c665efd94c90b149ec4f04e566a45de0cb315d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2562,6 +2597,7 @@
           "sha256": "b0f286e525af63f12e5d799f56192681b6a58e09256a747c266aa73733b9cbab",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2615,6 +2651,7 @@
           "sha256": "b0f286e525af63f12e5d799f56192681b6a58e09256a747c266aa73733b9cbab",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2637,6 +2674,7 @@
           "sha256": "b61468311999f7aee01886e0e1c665efd94c90b149ec4f04e566a45de0cb315d",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2690,6 +2728,7 @@
           "sha256": "c3160df06fdc24c40efdeeae5d88b0d0733591a11f7f3cc2517598d07e0fe869",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2712,6 +2751,7 @@
           "sha256": "694b900c43d9dfc9ef6dd047675ae930ac904c11e96543f310feace8c5f7e549",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2767,6 +2807,7 @@
           "sha256": "694b900c43d9dfc9ef6dd047675ae930ac904c11e96543f310feace8c5f7e549",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }
@@ -2820,6 +2861,7 @@
           "sha256": "694b900c43d9dfc9ef6dd047675ae930ac904c11e96543f310feace8c5f7e549",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "rdflib",
             "version": "7.6.0"
           }

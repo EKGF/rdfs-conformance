@@ -112,7 +112,7 @@ class Tests:
             return [original]
         path = f'cases/{case}/{name}.derived.nt'
         self.written[path] = turtle.convert(content, base, self.part.rdf)
-        derived = {'document': name, **turtle.tool(self.part.rdf)}
+        derived = {'document': name, 'part': None, **turtle.tool(self.part.rdf)}
         return [original, suite_files.document(f'{name}-nt', path, suite_files.NTRIPLES, None, self.written[path], derived)]
 
     def cases(self) -> list[dict]:

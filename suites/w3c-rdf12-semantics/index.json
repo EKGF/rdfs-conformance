@@ -34,6 +34,7 @@
           "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -56,6 +57,7 @@
           "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -107,6 +109,7 @@
           "sha256": "1476a2815d5336d88cc0e167881692e188a627b23aae2ae1b9de7af2963dd1d7",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -129,6 +132,7 @@
           "sha256": "8169dbfb75b5d53260014768b29f0685b509efc4d961768cb30d303e4f1cb601",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -180,6 +184,7 @@
           "sha256": "1476a2815d5336d88cc0e167881692e188a627b23aae2ae1b9de7af2963dd1d7",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -202,6 +207,7 @@
           "sha256": "2f565cc3dc06fb1f5428928f00ca36be9ed7ad07a6d0efb306210690d25e48a7",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -253,6 +259,7 @@
           "sha256": "1476a2815d5336d88cc0e167881692e188a627b23aae2ae1b9de7af2963dd1d7",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -275,6 +282,7 @@
           "sha256": "1476a2815d5336d88cc0e167881692e188a627b23aae2ae1b9de7af2963dd1d7",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -326,6 +334,7 @@
           "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -348,6 +357,7 @@
           "sha256": "2150c6f62f35c75fe83ee315f828def7dbe1d7ba4e6ea518d27e1ca1091dbd3b",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -399,6 +409,7 @@
           "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -421,6 +432,7 @@
           "sha256": "7f65700c0e53e6be19a62697c84de69542b8f9aa6d6b1fcf58e624604267a54f",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -472,6 +484,7 @@
           "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -494,6 +507,7 @@
           "sha256": "a1a3cf85118f52ec4edab13964b689c1104cd7f94e53a165b244bdd0144f4444",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -545,6 +559,7 @@
           "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -567,6 +582,7 @@
           "sha256": "9dab42c368853f483d0d53e63c9f9f0790864caeb8c820efe70740ebd13e2f22",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -618,6 +634,7 @@
           "sha256": "4bedfe62e5bd1ded0be1fec8843c8392d378a831d0ed08fd86400273f284641b",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -640,6 +657,7 @@
           "sha256": "8290db4c9beabdb1d766f52ec23dfeec8a56f688284ce1856d5baf30ac39b8e5",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -691,6 +709,7 @@
           "sha256": "4bedfe62e5bd1ded0be1fec8843c8392d378a831d0ed08fd86400273f284641b",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -713,6 +732,7 @@
           "sha256": "c47257e233b65762ac77eddec46adcb26968b4b02caf2446ac60590c90963cf1",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -764,6 +784,7 @@
           "sha256": "4bedfe62e5bd1ded0be1fec8843c8392d378a831d0ed08fd86400273f284641b",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -786,6 +807,7 @@
           "sha256": "0dfe3d30af8379fd3a098719fca7d76a14a9309a8355c5c198ff5eca264b029b",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -837,6 +859,7 @@
           "sha256": "1222d57fbf061ee68c7aabe330fdce3301f2b5d8a208b6196e1c7c714f43200e",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -859,6 +882,7 @@
           "sha256": "d0aa5735be9102567de4dbed87d3966d6f36206dbb8dd013e59890cb1d6d4186",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -910,6 +934,7 @@
           "sha256": "f5ef5902e7a0fa813979d85ec5c4fcc4db5f9bc186779568fbfbe68626391d17",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -932,6 +957,7 @@
           "sha256": "a1a3cf85118f52ec4edab13964b689c1104cd7f94e53a165b244bdd0144f4444",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -983,6 +1009,7 @@
           "sha256": "b6b3dab16f8c1bbc99a092bad5b060df3381b36f737e05ee6334545e23327922",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1005,6 +1032,7 @@
           "sha256": "f38cd129a45fcd4d06b29ae51d48059f0541171cbd49f64783088aa23f8a9f34",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1058,6 +1086,7 @@
           "sha256": "9a329fba8d7cf3266dbfc46d18932aab18fa5a853a9049e8b4d8e5f4affcc411",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1080,6 +1109,7 @@
           "sha256": "9b280f5b27fff755a7f3a96b3676d3f868399db89082125c11c8366b9dafeaf6",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1133,6 +1163,7 @@
           "sha256": "7ee724303637d634179212e40f72704249b0442c21e198dd3dfe07b2c3cbdfca",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1155,6 +1186,7 @@
           "sha256": "342ed09ed2022ec8e243db9ce84b648063329431b5885c4427b3b6be1509e378",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1208,6 +1240,7 @@
           "sha256": "d1200eea2d0a547f647375ca063cda97c6d91abed03d80d92757de1ab2668c29",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1230,6 +1263,7 @@
           "sha256": "9e87cecc5dac953fd7f4176870bfdf3d08f432f2f6c87a6d7a65e54c3828028f",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1283,6 +1317,7 @@
           "sha256": "f0abb93f76c65ed1d54b2beafe63db18d5b37dc891ba8a1de93a22ca536306a0",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1305,6 +1340,7 @@
           "sha256": "9e87cecc5dac953fd7f4176870bfdf3d08f432f2f6c87a6d7a65e54c3828028f",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1358,6 +1394,7 @@
           "sha256": "fe38f3c3941990618a1a5defc6494f68ad788d40679850dfcaa42e699ffd5298",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1380,6 +1417,7 @@
           "sha256": "5b7cceebee6bedcbc6967c41c53557962b94a7179ab3736b82811f3ab004043a",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1433,6 +1471,7 @@
           "sha256": "f2885e4279b373e8d15ca9c09b9f629c8c4ad6d252cd987ce43e56a1b37fde2a",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1455,6 +1494,7 @@
           "sha256": "5dd5bc6587b1d831d52fdd528891248bd1b570fcf66aaf88c699229a4368dbb9",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1508,6 +1548,7 @@
           "sha256": "8e69d1b7420435b092864b1bf36e6ea1615edf63cc67a5a28dec15469ea966a9",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1559,6 +1600,7 @@
           "sha256": "46c1884f9e45af656e432b91b2bd3eb320aa51e745d210328231e491a52ebef9",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1581,6 +1623,7 @@
           "sha256": "46c1884f9e45af656e432b91b2bd3eb320aa51e745d210328231e491a52ebef9",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1632,6 +1675,7 @@
           "sha256": "3e0d60ae86c0cd984001c83a6eea5e36abd4bb9366daba48c0560bc9a7fc04ff",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1654,6 +1698,7 @@
           "sha256": "3e0d60ae86c0cd984001c83a6eea5e36abd4bb9366daba48c0560bc9a7fc04ff",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1705,6 +1750,7 @@
           "sha256": "b4913b4c31d1448261b242d991c333de85acdfafe36382eb0d66a214acdf1a86",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1727,6 +1773,7 @@
           "sha256": "b4c8dc34e0628c73117ddb222d3dcbc414aaa713e9a0beb34636527f93c72cbb",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1780,6 +1827,7 @@
           "sha256": "e8203a819bd5936b4841fa6b4f66ad45e23394a3e8ed5a188b6677417547d5f0",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1802,6 +1850,7 @@
           "sha256": "6474dd6cd966b403e54953b4e696519a1e4b99708f94a6362f8b5043a5e63ad4",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1853,6 +1902,7 @@
           "sha256": "f5ef5902e7a0fa813979d85ec5c4fcc4db5f9bc186779568fbfbe68626391d17",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1875,6 +1925,7 @@
           "sha256": "9dab42c368853f483d0d53e63c9f9f0790864caeb8c820efe70740ebd13e2f22",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1926,6 +1977,7 @@
           "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1948,6 +2000,7 @@
           "sha256": "8169dbfb75b5d53260014768b29f0685b509efc4d961768cb30d303e4f1cb601",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -1999,6 +2052,7 @@
           "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -2021,6 +2075,7 @@
           "sha256": "56670924f896cf31fda50d1097894ad24dc61596f0a44a75508c490c7e1976ef",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -2072,6 +2127,7 @@
           "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
           "derived_from": {
             "document": "premise",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
@@ -2094,6 +2150,7 @@
           "sha256": "669637c09666f6f39dcfa76546d47aa7d59cbc92aed03812dae9d784b8257804",
           "derived_from": {
             "document": "goal",
+            "part": null,
             "tool": "pyoxigraph",
             "version": "0.5.14"
           }
