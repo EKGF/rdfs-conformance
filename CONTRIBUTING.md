@@ -1,7 +1,7 @@
 # How to change this crate
 
 You need Rust, Python 3.11 or later, and for the suites [uv](https://docs.astral.sh/uv/), Node.js and pnpm. The toolchain is in
-`rust-toolchain.toml`. The folder `../conformance-core-terms` must be there until `conformance-core` is published.
+`rust-toolchain.toml`. The folder `../conformance-core` must be there until `conformance-core` is published.
 
 ## Test
 
