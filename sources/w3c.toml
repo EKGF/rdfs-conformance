@@ -1,0 +1,5 @@
+# The commit of https://github.com/w3c/rdf-tests that suites/w3c-rdf11-semantics and suites/w3c-rdf12-semantics come from.
+commit = "d50a26826f57e04c356d5c30f47fc03125d2a370"
+date = "2026-12-21"
+# The day on which we fetched it.
+retrieved = "2026-12-28"

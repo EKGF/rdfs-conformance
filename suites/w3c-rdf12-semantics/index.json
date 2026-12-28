@@ -1,0 +1,2125 @@
+{
+  "format": 1,
+  "suite": {
+    "id": "w3c-rdf12-semantics",
+    "title": "Tests of the W3C for the semantics of RDF 1.2",
+    "source": "https://github.com/w3c/rdf-tests/tree/d50a26826f57e04c356d5c30f47fc03125d2a370/rdf/rdf12/rdf-semantics",
+    "retrieved": "2026-12-28",
+    "licence": "https://www.w3.org/Consortium/Legal/2008/03-bsd-license",
+    "archive": null
+  },
+  "cases": [
+    {
+      "id": "all-identical-triple-terms-are-the-same",
+      "name": "all-identical-triple-terms-are-the-same",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#all-identical-triple-terms-are-the-same",
+      "title": "Multiple occurrences of the same triple term are the same domain element.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/all-identical-triple-terms-are-the-same/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test001a.ttl",
+          "declared_encoding": null,
+          "sha256": "a7f100668c78fde885f1e809d2f9c2d3f066ab57d9aec5907dc4378d5157b81c",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/all-identical-triple-terms-are-the-same/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/all-identical-triple-terms-are-the-same/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test001r.ttl",
+          "declared_encoding": null,
+          "sha256": "a7f100668c78fde885f1e809d2f9c2d3f066ab57d9aec5907dc4378d5157b81c",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/all-identical-triple-terms-are-the-same/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "all-identical-triple-terms-are-the-same/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "annotated-asserted",
+      "name": "annotated-asserted",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#annotated-asserted",
+      "title": "Annotated triples are asserted. This is about shorthand expansion, and is not really a semantics test.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/annotated-asserted/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test007a.ttl",
+          "declared_encoding": null,
+          "sha256": "540c8f61855a39eee9ad3069774ac6e4b30ad80fe6d4484535d7c0668b6f13e7",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/annotated-asserted/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1476a2815d5336d88cc0e167881692e188a627b23aae2ae1b9de7af2963dd1d7",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/annotated-asserted/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test007r1.ttl",
+          "declared_encoding": null,
+          "sha256": "6cdac89914ea3b2090bed24ac03033dabe206c2a4ed480b628f535969832a21b",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/annotated-asserted/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8169dbfb75b5d53260014768b29f0685b509efc4d961768cb30d303e4f1cb601",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "annotated-asserted/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "annotation",
+      "name": "annotation",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#annotation",
+      "title": "Annotations are about the reifying triple. This is about shorthand expansion, and is not really a semantics test.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/annotation/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test007a.ttl",
+          "declared_encoding": null,
+          "sha256": "540c8f61855a39eee9ad3069774ac6e4b30ad80fe6d4484535d7c0668b6f13e7",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/annotation/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1476a2815d5336d88cc0e167881692e188a627b23aae2ae1b9de7af2963dd1d7",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/annotation/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test007r2.ttl",
+          "declared_encoding": null,
+          "sha256": "e4bb78dbf0f227375bcb7d9bbf8b2c5737f1e2cc6dd58a4517aee35ee67a98b4",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/annotation/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2f565cc3dc06fb1f5428928f00ca36be9ed7ad07a6d0efb306210690d25e48a7",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "annotation/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "annotation-unfolded",
+      "name": "annotation-unfolded",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#annotation-unfolded",
+      "title": "Annotations are the same as separate assertions. This is about shorthand expansion, and is not really a semantics test.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/annotation-unfolded/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test007a2.ttl",
+          "declared_encoding": null,
+          "sha256": "aa731027332ae6f0eb750936812ac0cac2827c8156021ddec176bd76b9de32d1",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/annotation-unfolded/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1476a2815d5336d88cc0e167881692e188a627b23aae2ae1b9de7af2963dd1d7",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/annotation-unfolded/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test007a.ttl",
+          "declared_encoding": null,
+          "sha256": "540c8f61855a39eee9ad3069774ac6e4b30ad80fe6d4484535d7c0668b6f13e7",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/annotation-unfolded/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1476a2815d5336d88cc0e167881692e188a627b23aae2ae1b9de7af2963dd1d7",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "annotation-unfolded/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "bnodes-in-triple-term-object",
+      "name": "bnodes-in-triple-term-object",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#bnodes-in-triple-term-object",
+      "title": "Terms inside triple terms can be replaced by fresh bnodes.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/bnodes-in-triple-term-object/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002a.ttl",
+          "declared_encoding": null,
+          "sha256": "a7f100668c78fde885f1e809d2f9c2d3f066ab57d9aec5907dc4378d5157b81c",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/bnodes-in-triple-term-object/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/bnodes-in-triple-term-object/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002or.ttl",
+          "declared_encoding": null,
+          "sha256": "8433a97fe329cc44118067797afcbbbc829f105c103b687056353026cdc664d7",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/bnodes-in-triple-term-object/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2150c6f62f35c75fe83ee315f828def7dbe1d7ba4e6ea518d27e1ca1091dbd3b",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "bnodes-in-triple-term-object/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "bnodes-in-triple-term-subject",
+      "name": "bnodes-in-triple-term-subject",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#bnodes-in-triple-term-subject",
+      "title": "Terms inside triple terms can be replaced by fresh bnodes.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/bnodes-in-triple-term-subject/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002a.ttl",
+          "declared_encoding": null,
+          "sha256": "a7f100668c78fde885f1e809d2f9c2d3f066ab57d9aec5907dc4378d5157b81c",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/bnodes-in-triple-term-subject/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/bnodes-in-triple-term-subject/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002sr.ttl",
+          "declared_encoding": null,
+          "sha256": "69ea2726f51f40f6b4fcb8d16607d7df903485625eb709fdf5d52f775c6e064d",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/bnodes-in-triple-term-subject/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "7f65700c0e53e6be19a62697c84de69542b8f9aa6d6b1fcf58e624604267a54f",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "bnodes-in-triple-term-subject/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "bnodes-in-triple-term-subject-and-object",
+      "name": "bnodes-in-triple-term-subject-and-object",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#bnodes-in-triple-term-subject-and-object",
+      "title": "Terms inside triple terms can be replaced by fresh bnodes.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/bnodes-in-triple-term-subject-and-object/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002a.ttl",
+          "declared_encoding": null,
+          "sha256": "a7f100668c78fde885f1e809d2f9c2d3f066ab57d9aec5907dc4378d5157b81c",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/bnodes-in-triple-term-subject-and-object/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/bnodes-in-triple-term-subject-and-object/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002sor.ttl",
+          "declared_encoding": null,
+          "sha256": "54794e1d95b685df9ea0dca72b24913432964d824adc915d21acb3f1f067d51f",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/bnodes-in-triple-term-subject-and-object/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a1a3cf85118f52ec4edab13964b689c1104cd7f94e53a165b244bdd0144f4444",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "bnodes-in-triple-term-subject-and-object/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "bnodes-in-triple-term-subject-and-object-fail",
+      "name": "bnodes-in-triple-term-subject-and-object-fail",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#bnodes-in-triple-term-subject-and-object-fail",
+      "title": "The same bnode can not match different triple terms.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/bnodes-in-triple-term-subject-and-object-fail/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002a.ttl",
+          "declared_encoding": null,
+          "sha256": "a7f100668c78fde885f1e809d2f9c2d3f066ab57d9aec5907dc4378d5157b81c",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/bnodes-in-triple-term-subject-and-object-fail/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/bnodes-in-triple-term-subject-and-object-fail/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002sbr.ttl",
+          "declared_encoding": null,
+          "sha256": "8758f7ddd65007cd5635e84ee245850927f3ee92b53c237c1926d1fb56e346b8",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/bnodes-in-triple-term-subject-and-object-fail/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9dab42c368853f483d0d53e63c9f9f0790864caeb8c820efe70740ebd13e2f22",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "bnodes-in-triple-term-subject-and-object-fail/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "constrained-bnodes-in-triple-term-fail",
+      "name": "constrained-bnodes-in-triple-term-fail",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#constrained-bnodes-in-triple-term-fail",
+      "title": "Quoted bnode identifiers share the same scope as non-quoted ones. A bnode that occurs both inside triple terms and inside asserted triples must satisfy all occurrences at the same time.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/constrained-bnodes-in-triple-term-fail/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test004a.ttl",
+          "declared_encoding": null,
+          "sha256": "9e9c4ebf57af1cd48c304bb575f75aaff2dbbbf363cffba8aa8dccea30644d95",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/constrained-bnodes-in-triple-term-fail/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4bedfe62e5bd1ded0be1fec8843c8392d378a831d0ed08fd86400273f284641b",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/constrained-bnodes-in-triple-term-fail/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test004fr.ttl",
+          "declared_encoding": null,
+          "sha256": "249a575a21706374ef80fe7865e380d4a5fd3baa8383a8e07881e1dedc70ae8f",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/constrained-bnodes-in-triple-term-fail/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8290db4c9beabdb1d766f52ec23dfeec8a56f688284ce1856d5baf30ac39b8e5",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "constrained-bnodes-in-triple-term-fail/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "constrained-bnodes-in-triple-term-object",
+      "name": "constrained-bnodes-in-triple-term-object",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#constrained-bnodes-in-triple-term-object",
+      "title": "Terms inside and outside triple terms can be replaced by fresh bnodes.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/constrained-bnodes-in-triple-term-object/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test004a.ttl",
+          "declared_encoding": null,
+          "sha256": "9e9c4ebf57af1cd48c304bb575f75aaff2dbbbf363cffba8aa8dccea30644d95",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/constrained-bnodes-in-triple-term-object/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4bedfe62e5bd1ded0be1fec8843c8392d378a831d0ed08fd86400273f284641b",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/constrained-bnodes-in-triple-term-object/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test004or.ttl",
+          "declared_encoding": null,
+          "sha256": "a2f93e2dce30718800930d53c7c5d02a8c5c2bcc2619ea95262d9aadc4352e17",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/constrained-bnodes-in-triple-term-object/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c47257e233b65762ac77eddec46adcb26968b4b02caf2446ac60590c90963cf1",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "constrained-bnodes-in-triple-term-object/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "constrained-bnodes-in-triple-term-subject",
+      "name": "constrained-bnodes-in-triple-term-subject",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#constrained-bnodes-in-triple-term-subject",
+      "title": "Terms inside and outside triple terms can be replaced by fresh bnodes",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/constrained-bnodes-in-triple-term-subject/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test004a.ttl",
+          "declared_encoding": null,
+          "sha256": "9e9c4ebf57af1cd48c304bb575f75aaff2dbbbf363cffba8aa8dccea30644d95",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/constrained-bnodes-in-triple-term-subject/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4bedfe62e5bd1ded0be1fec8843c8392d378a831d0ed08fd86400273f284641b",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/constrained-bnodes-in-triple-term-subject/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test004sr.ttl",
+          "declared_encoding": null,
+          "sha256": "73e357cf5e11beb6f09e791683b9675d9c23f6686f698941f794ec8e15f9f3c6",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/constrained-bnodes-in-triple-term-subject/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0dfe3d30af8379fd3a098719fca7d76a14a9309a8355c5c198ff5eca264b029b",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "constrained-bnodes-in-triple-term-subject/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "constrained-bnodes-on-literal",
+      "name": "constrained-bnodes-on-literal",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#constrained-bnodes-on-literal",
+      "title": "Literals inside and outside triple terms can be replaced by fresh bnodes.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/constrained-bnodes-on-literal/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test006a.ttl",
+          "declared_encoding": null,
+          "sha256": "a33021dbd141cd736ebab214d3051dabc002f98bbb163920c056551823668a86",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/constrained-bnodes-on-literal/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1222d57fbf061ee68c7aabe330fdce3301f2b5d8a208b6196e1c7c714f43200e",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/constrained-bnodes-on-literal/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test006r.ttl",
+          "declared_encoding": null,
+          "sha256": "01660824e25690e21a2d96395ba5a9d1fc492fc631115399a888b627cd727b2b",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/constrained-bnodes-on-literal/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d0aa5735be9102567de4dbed87d3966d6f36206dbb8dd013e59890cb1d6d4186",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "constrained-bnodes-on-literal/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "different-bnodes-same-triple-term",
+      "name": "different-bnodes-same-triple-term",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#different-bnodes-same-triple-term",
+      "title": "Different bnodes can match identical triple terms.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/different-bnodes-same-triple-term/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test003a.ttl",
+          "declared_encoding": null,
+          "sha256": "7105b800bee7415431279519409b82c446499291953504bbb22ae8c50011defd",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/different-bnodes-same-triple-term/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f5ef5902e7a0fa813979d85ec5c4fcc4db5f9bc186779568fbfbe68626391d17",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/different-bnodes-same-triple-term/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002sor.ttl",
+          "declared_encoding": null,
+          "sha256": "54794e1d95b685df9ea0dca72b24913432964d824adc915d21acb3f1f067d51f",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/different-bnodes-same-triple-term/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a1a3cf85118f52ec4edab13964b689c1104cd7f94e53a165b244bdd0144f4444",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "different-bnodes-same-triple-term/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "json-array-ordered",
+      "name": "json-array-unordered",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#json-array-ordered",
+      "title": "Arrays are ordered in rdf:JSON.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/json-array-ordered/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-array-1.ttl",
+          "declared_encoding": null,
+          "sha256": "44d606f68df2b0f182e71c34420298cdcfdcff385d65200e7e994b0f5ea131dc",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/json-array-ordered/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b6b3dab16f8c1bbc99a092bad5b060df3381b36f737e05ee6334545e23327922",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/json-array-ordered/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-array-2.ttl",
+          "declared_encoding": null,
+          "sha256": "c8c8eb5ffd64fbef3dfd18b10d267e11f4751e5e52fdc1863164740ce88b678d",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/json-array-ordered/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f38cd129a45fcd4d06b29ae51d48059f0541171cbd49f64783088aa23f8a9f34",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "json-array-ordered/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "json-infinity",
+      "name": "json-infinity",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#json-infinity",
+      "title": "Large rdf:JSON number values are infinity.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/json-infinity/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-e400.ttl",
+          "declared_encoding": null,
+          "sha256": "39ba01211867150ecba368b6d91c8c1dd4849a4de6a6b35ae7aa6a0a74fd4f90",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/json-infinity/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9a329fba8d7cf3266dbfc46d18932aab18fa5a853a9049e8b4d8e5f4affcc411",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/json-infinity/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-e401.ttl",
+          "declared_encoding": null,
+          "sha256": "7683b778e4f7cf637d310785cda243e58e5dd92393daf2202bdfc6f38200f67d",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/json-infinity/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9b280f5b27fff755a7f3a96b3676d3f868399db89082125c11c8366b9dafeaf6",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "json-infinity/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "json-object-unordered",
+      "name": "json-object-unordered",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#json-object-unordered",
+      "title": "Objects are unordered in rdf:JSON.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/json-object-unordered/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-object-1.ttl",
+          "declared_encoding": null,
+          "sha256": "2821b750f62edff60570c4378ab3e6c375d0182a1df0407b8626f5f8089f5318",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/json-object-unordered/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "7ee724303637d634179212e40f72704249b0442c21e198dd3dfe07b2c3cbdfca",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/json-object-unordered/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-object-2.ttl",
+          "declared_encoding": null,
+          "sha256": "021700c31ba179576ad4e80e55827b2196317ca3dde4d84c8f202f732333876d",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/json-object-unordered/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "342ed09ed2022ec8e243db9ce84b648063329431b5885c4427b3b6be1509e378",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "json-object-unordered/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "json-round-different",
+      "name": "json-round-different",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#json-round-different",
+      "title": "Rounding to different even rdf:JSON.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/json-round-different/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-9007199254740990-5.ttl",
+          "declared_encoding": null,
+          "sha256": "de89be6a3cb2bfe8da6e146e373e40b34a327c9ae4ebd25d07c28bfe0e322d4e",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/json-round-different/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d1200eea2d0a547f647375ca063cda97c6d91abed03d80d92757de1ab2668c29",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/json-round-different/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-9007199254740991-5.ttl",
+          "declared_encoding": null,
+          "sha256": "56d4a0579836739a3697e3b582572ef3aa6d759048352a6cde36aa8d26602fda",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/json-round-different/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9e87cecc5dac953fd7f4176870bfdf3d08f432f2f6c87a6d7a65e54c3828028f",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "json-round-different/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "json-round-same",
+      "name": "json-round-same",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#json-round-same",
+      "title": "Rounding to same even rdf:JSON.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/json-round-same/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-9007199254740992-5.ttl",
+          "declared_encoding": null,
+          "sha256": "924416bda85bb541c4a2fe2f061952fea99450ac5e947b0b3a790c2b5bbda0e9",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/json-round-same/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f0abb93f76c65ed1d54b2beafe63db18d5b37dc891ba8a1de93a22ca536306a0",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/json-round-same/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-9007199254740991-5.ttl",
+          "declared_encoding": null,
+          "sha256": "56d4a0579836739a3697e3b582572ef3aa6d759048352a6cde36aa8d26602fda",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/json-round-same/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9e87cecc5dac953fd7f4176870bfdf3d08f432f2f6c87a6d7a65e54c3828028f",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "json-round-same/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "json-zero",
+      "name": "json-zero",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#json-zero",
+      "title": "Positive zero and negative zero are different in rdf:JSON.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/json-zero/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-positive-zero.ttl",
+          "declared_encoding": null,
+          "sha256": "9b8f960e32d983e95bac232ef7b51c9b5b586ea58825ea4302a4747fffe80452",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/json-zero/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "fe38f3c3941990618a1a5defc6494f68ad788d40679850dfcaa42e699ffd5298",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/json-zero/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-negative-zero.ttl",
+          "declared_encoding": null,
+          "sha256": "e04e2a91bc9e21229f5f77944b06f2bee410061823c52c3cd5c0cc382a8ea738",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/json-zero/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5b7cceebee6bedcbc6967c41c53557962b94a7179ab3736b82811f3ab004043a",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "json-zero/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "json-zero-array",
+      "name": "json-zero-array",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#json-zero-array",
+      "title": "Positive zero and negative zero are different in rdf:JSON inside arrays.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/json-zero-array/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-positive-zero-array.ttl",
+          "declared_encoding": null,
+          "sha256": "5dc25e5c136ba0f5b8e41138d834ae6675a9d024d6085318e7ef559febfc8a71",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/json-zero-array/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f2885e4279b373e8d15ca9c09b9f629c8c4ad6d252cd987ce43e56a1b37fde2a",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/json-zero-array/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/json-negative-zero-array.ttl",
+          "declared_encoding": null,
+          "sha256": "02e998ecbdb680eb687bab021ea2ebd6b95a69bb6cf509dcfc9f871a68975c86",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/json-zero-array/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5dd5bc6587b1d831d52fdd528891248bd1b570fcf66aaf88c699229a4368dbb9",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "json-zero-array/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "malformed-literal",
+      "name": "malformed-literal",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#malformed-literal",
+      "title": "Malformed literals are allowed in triple terms, but cause inconsistency.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/malformed-literal/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/malformed-literal.ttl",
+          "declared_encoding": null,
+          "sha256": "2ad1753171fcf2d4d97bbbd4fffe1e5ff4bca4b7acb792a17ec602916c1e48a7",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/malformed-literal/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8e69d1b7420435b092864b1bf36e6ea1615edf63cc67a5a28dec15469ea966a9",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "malformed-literal/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "opaque-dir-language-string",
+      "name": "opaque-dir-language-string",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#opaque-dir-language-string",
+      "title": "Literals within reifying terms (including directional language strings) are transparent.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/opaque-dir-language-string/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/lowercase-dir-language-string.ttl",
+          "declared_encoding": null,
+          "sha256": "11bc382a88a791abfc5844e7c3266b1065091c4819fe5246b8245da836b4a772",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/opaque-dir-language-string/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "46c1884f9e45af656e432b91b2bd3eb320aa51e745d210328231e491a52ebef9",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/opaque-dir-language-string/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/uppercase-dir-language-string.ttl",
+          "declared_encoding": null,
+          "sha256": "6d0281df26749eef57c5715c680ba0044d0f0a1b10ad2e766b091363eae3a58d",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/opaque-dir-language-string/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "46c1884f9e45af656e432b91b2bd3eb320aa51e745d210328231e491a52ebef9",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "opaque-dir-language-string/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "opaque-language-string",
+      "name": "opaque-language-string",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#opaque-language-string",
+      "title": "Literals within reifying terms (including language strings) are transparent.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/opaque-language-string/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/lowercase-language-string.ttl",
+          "declared_encoding": null,
+          "sha256": "7ea916271f71255a252ebffe6acc38bffa91c902c1115e871f35e51aaecf55e0",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/opaque-language-string/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3e0d60ae86c0cd984001c83a6eea5e36abd4bb9366daba48c0560bc9a7fc04ff",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/opaque-language-string/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/uppercase-language-string.ttl",
+          "declared_encoding": null,
+          "sha256": "6639ac661d2ec7ae6dd8c903f8d36965f44d8361e94a1c747afef99f92804009",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/opaque-language-string/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3e0d60ae86c0cd984001c83a6eea5e36abd4bb9366daba48c0560bc9a7fc04ff",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "opaque-language-string/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "opaque-literal",
+      "name": "opaque-literal",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#opaque-literal",
+      "title": "Literals within triple terms are transparent.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/opaque-literal/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/non-canonical-literal.ttl",
+          "declared_encoding": null,
+          "sha256": "3f44101dcec5ca9f9ace8e0c32ed1792a3a4d77974d7be16900090b9589ec58b",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/opaque-literal/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b4913b4c31d1448261b242d991c333de85acdfafe36382eb0d66a214acdf1a86",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/opaque-literal/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/canonical-literal.ttl",
+          "declared_encoding": null,
+          "sha256": "d976e25024e9276fc7fb0d87ee15fc2b530df08a32da2199a1ab0f7fd8f39128",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/opaque-literal/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b4c8dc34e0628c73117ddb222d3dcbc414aaa713e9a0beb34636527f93c72cbb",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "opaque-literal/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "d-entailment"
+          ],
+          "semantics": [
+            "d-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "reifies-range",
+      "name": "reifies-range",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#reifies-range",
+      "title": "Range of rdf:reifies is rdfs:Proposition.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/reifies-range/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/reifies-rangea.ttl",
+          "declared_encoding": null,
+          "sha256": "b1782fe15bc92649a51e67cccecf8d667c2bebf64618e5fb5d854c4bcd09d85a",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/reifies-range/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e8203a819bd5936b4841fa6b4f66ad45e23394a3e8ed5a188b6677417547d5f0",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/reifies-range/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/reifies-ranger.ttl",
+          "declared_encoding": null,
+          "sha256": "5c5ce2de471cbc07395451966ab228867b46c76ab326ed189ce09e0b66a9f4f2",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/reifies-range/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6474dd6cd966b403e54953b4e696519a1e4b99708f94a6362f8b5043a5e63ad4",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "reifies-range/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "same-bnode-same-triple-term",
+      "name": "same-bnode-same-quoted-term",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#same-bnode-same-triple-term",
+      "title": "Identical triple term can be replaced by the same fresh bnode multiple times.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/same-bnode-same-triple-term/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test003a.ttl",
+          "declared_encoding": null,
+          "sha256": "7105b800bee7415431279519409b82c446499291953504bbb22ae8c50011defd",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/same-bnode-same-triple-term/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f5ef5902e7a0fa813979d85ec5c4fcc4db5f9bc186779568fbfbe68626391d17",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/same-bnode-same-triple-term/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002sbr.ttl",
+          "declared_encoding": null,
+          "sha256": "8758f7ddd65007cd5635e84ee245850927f3ee92b53c237c1926d1fb56e346b8",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/same-bnode-same-triple-term/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9dab42c368853f483d0d53e63c9f9f0790864caeb8c820efe70740ebd13e2f22",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "same-bnode-same-triple-term/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "triple-term-not-asserted",
+      "name": "triple-term-not-asserted",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#triple-term-not-asserted",
+      "title": "Triple terms are not asserted.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/triple-term-not-asserted/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002a.ttl",
+          "declared_encoding": null,
+          "sha256": "a7f100668c78fde885f1e809d2f9c2d3f066ab57d9aec5907dc4378d5157b81c",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/triple-term-not-asserted/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/triple-term-not-asserted/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002pgr.ttl",
+          "declared_encoding": null,
+          "sha256": "6cdac89914ea3b2090bed24ac03033dabe206c2a4ed480b628f535969832a21b",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/triple-term-not-asserted/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8169dbfb75b5d53260014768b29f0685b509efc4d961768cb30d303e4f1cb601",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "triple-term-not-asserted/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "triple-terms-no-spurious",
+      "name": "triple-terms-no-spurious",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#triple-terms-no-spurious",
+      "title": "This test ensures that other entailments are not spurious.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/triple-terms-no-spurious/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test002a.ttl",
+          "declared_encoding": null,
+          "sha256": "a7f100668c78fde885f1e809d2f9c2d3f066ab57d9aec5907dc4378d5157b81c",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/triple-terms-no-spurious/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/triple-terms-no-spurious/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test005.ttl",
+          "declared_encoding": null,
+          "sha256": "fe0cd622efb1f827dcccc4ca9761c496984a861e9d0d35f5668e503120e2c0d2",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/triple-terms-no-spurious/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "56670924f896cf31fda50d1097894ad24dc61596f0a44a75508c490c7e1976ef",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "triple-terms-no-spurious/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "triple-terms-propositions",
+      "name": "triple-terms-propositions",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#triple-terms-propositions",
+      "title": "Triple terms denote instances of rdfs:Proposition.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/triple-terms-propositions/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/test001a.ttl",
+          "declared_encoding": null,
+          "sha256": "a7f100668c78fde885f1e809d2f9c2d3f066ab57d9aec5907dc4378d5157b81c",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/triple-terms-propositions/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5042bfbefb9a8633c99a365e6167d4467b5dca14969f796eb3be974424cdff1d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/triple-terms-propositions/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/triple-terms-propositions.ttl",
+          "declared_encoding": null,
+          "sha256": "7cb6829448d0cd7185ed06d6f895c13602807057858027ed7251488762338c6c",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/triple-terms-propositions/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "669637c09666f6f39dcfa76546d47aa7d59cbc92aed03812dae9d784b8257804",
+          "derived_from": {
+            "document": "goal",
+            "tool": "pyoxigraph",
+            "version": "0.5.14"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "triple-terms-propositions/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

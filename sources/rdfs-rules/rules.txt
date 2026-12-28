@@ -1,0 +1,18 @@
+# The entailment patterns of RDF and RDFS that need nothing but facts, from sections 8.1.1 and 9.2.1 of RDF 1.1 Semantics and
+# RDF 1.2 Semantics. scripts/semantics.py has the patterns about literals, triple terms and "any graph".
+
+[rdf]
+rdfD2: ?x ?a ?y => ?a rdf:type rdf:Property
+
+[rdfs]
+rdfs2: ?a rdfs:domain ?x . ?y ?a ?z => ?y rdf:type ?x
+rdfs3: ?a rdfs:range ?x . ?y ?a ?z => ?z rdf:type ?x
+rdfs5: ?x rdfs:subPropertyOf ?y . ?y rdfs:subPropertyOf ?z => ?x rdfs:subPropertyOf ?z
+rdfs6: ?x rdf:type rdf:Property => ?x rdfs:subPropertyOf ?x
+rdfs7: ?a rdfs:subPropertyOf ?b . ?x ?a ?y => ?x ?b ?y
+rdfs8: ?x rdf:type rdfs:Class => ?x rdfs:subClassOf rdfs:Resource
+rdfs9: ?x rdfs:subClassOf ?y . ?z rdf:type ?x => ?z rdf:type ?y
+rdfs10: ?x rdf:type rdfs:Class => ?x rdfs:subClassOf ?x
+rdfs11: ?x rdfs:subClassOf ?y . ?y rdfs:subClassOf ?z => ?x rdfs:subClassOf ?z
+rdfs12: ?x rdf:type rdfs:ContainerMembershipProperty => ?x rdfs:subPropertyOf rdfs:member
+rdfs13: ?x rdf:type rdfs:Datatype => ?x rdfs:subClassOf rdfs:Literal

@@ -1,0 +1,2 @@
+<http://example.org/p> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://example.org/q> .
+<http://example.org/a> <http://example.org/p> <http://example.org/b> .

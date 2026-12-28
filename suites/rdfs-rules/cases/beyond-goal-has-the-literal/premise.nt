@@ -1,0 +1,2 @@
+<http://example.org/a> <http://example.org/p> <<( <http://example.org/b> <http://example.org/q> "7"^^<http://www.w3.org/2001/XMLSchema#integer> )>> .
+<http://example.org/a> <http://example.org/p> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .

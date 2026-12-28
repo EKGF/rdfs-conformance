@@ -1,0 +1,1 @@
+<http://example.com/ns#a1> <http://example.com/ns#p1> <<( <http://example.com/ns#a> <http://example.com/ns#b> "042"^^<http://www.w3.org/2001/XMLSchema#integer> )>> .

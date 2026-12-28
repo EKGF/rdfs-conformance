@@ -1,0 +1,4 @@
+<http://example.org/a> <http://example.org/p> <<( <http://example.org/b> <http://example.org/q> _:b0 )>> .
+<http://example.org/a> <http://example.org/p> _:b1 .
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Proposition> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Proposition> .

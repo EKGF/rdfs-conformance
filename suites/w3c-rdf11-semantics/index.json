@@ -1,0 +1,2853 @@
+{
+  "format": 1,
+  "suite": {
+    "id": "w3c-rdf11-semantics",
+    "title": "Tests of the W3C for the semantics of RDF 1.1",
+    "source": "https://github.com/w3c/rdf-tests/tree/d50a26826f57e04c356d5c30f47fc03125d2a370/rdf/rdf11/rdf-mt",
+    "retrieved": "2026-12-28",
+    "licence": "https://www.w3.org/Consortium/Legal/2008/03-bsd-license",
+    "archive": null
+  },
+  "cases": [
+    {
+      "id": "datatypes-intensional-xsd-integer-decimal-compatible",
+      "name": "datatypes-intensional-xsd-integer-decimal-compatible",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-intensional-xsd-integer-decimal-compatible",
+      "title": "The claim that xsd:integer is a subClassOF xsd:decimal is not incompatible with using the intensional semantics for datatypes.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-intensional-xsd-integer-decimal-compatible/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes-intensional/test001.nt",
+          "declared_encoding": null,
+          "sha256": "a01aba55a607ccecd8989e7960b62102cd4ef229e18ee74bade269c4e8c4c96e",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-intensional-xsd-integer-decimal-compatible/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#decimal",
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-non-well-formed-literal-1",
+      "name": "datatypes-non-well-formed-literal-1",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-non-well-formed-literal-1",
+      "title": "Without datatype knowledge, a 'badly-formed' datatyped literal cannot be detected. Used to be a postitive test to itself.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-non-well-formed-literal-1/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test002.nt",
+          "declared_encoding": null,
+          "sha256": "7691e7db95342337e8f70dad4aa1b16ece72e35628546c30747c8e1821f47619",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-non-well-formed-literal-1/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-non-well-formed-literal-2",
+      "name": "datatypes-non-well-formed-literal-2",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-non-well-formed-literal-2",
+      "title": "With appropriate datatype knowledge, a 'badly-formed' datatyped literal can be detected. Ill-formed datatyped literals now are inconsistent. Used to be negative entailment to <datatypes/test002b.nt>",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-non-well-formed-literal-2/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test002.nt",
+          "declared_encoding": null,
+          "sha256": "7691e7db95342337e8f70dad4aa1b16ece72e35628546c30747c8e1821f47619",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-non-well-formed-literal-2/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-plain-literal-and-xsd-string",
+      "name": "datatypes-plain-literal-and-xsd-string",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-plain-literal-and-xsd-string",
+      "title": "A plain literal denotes the same thing as its corresponding xsd:string, where one exists.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-plain-literal-and-xsd-string/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test011a.nt",
+          "declared_encoding": null,
+          "sha256": "28fe5811f8a790dd459131e49a4383c164f3b5940dcf239c1277398d00dc8bc8",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/datatypes-plain-literal-and-xsd-string/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test011b.nt",
+          "declared_encoding": null,
+          "sha256": "8c129efbf9f10f5c4c6ee5c439cf6c00e4d127a0d27781e7b20eb1cfd4978499",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-plain-literal-and-xsd-string/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#string"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-range-clash",
+      "name": "datatypes-range-clash",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-range-clash",
+      "title": "Where sufficient DT knowledge is available, a range clash may be detected; the document then contains a contradiction.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-range-clash/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test006.nt",
+          "declared_encoding": null,
+          "sha256": "845883446a271a3e3243b32738b08d23c0c5394994329b2474cd3e6f0648ecac",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-range-clash/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#integer",
+            "http://www.w3.org/2001/XMLSchema#string"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-semantic-equivalence-between-datatypes",
+      "name": "datatypes-semantic-equivalence-between-datatypes",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-semantic-equivalence-between-datatypes",
+      "title": "Members of different datatypes may be semantically equivalent.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-semantic-equivalence-between-datatypes/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test005a.nt",
+          "declared_encoding": null,
+          "sha256": "78ed8c8a39dcb45a365284e61c07003930eb302a83a704ea5086cb338213c8ed",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/datatypes-semantic-equivalence-between-datatypes/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test005b.nt",
+          "declared_encoding": null,
+          "sha256": "e200bb915e0a4dee14d40a768750eeb237dedc4d8f6618ba9cbdde0d1851bbcb",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-semantic-equivalence-between-datatypes/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#decimal",
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-semantic-equivalence-within-type-1",
+      "name": "datatypes-semantic-equivalence-within-type-1",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-semantic-equivalence-within-type-1",
+      "title": "Demonstrating the semantic equivalence of two lexical forms of the same datatyped value.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-semantic-equivalence-within-type-1/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test003a.nt",
+          "declared_encoding": null,
+          "sha256": "b67021c9e01ebfecfd92393d85e8612b083596d4deb30f61bd0547c4324fa4ca",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/datatypes-semantic-equivalence-within-type-1/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test003b.nt",
+          "declared_encoding": null,
+          "sha256": "416f1dcdedcc4b4adc2b7d7b20f0a4b880922e13649b0e6801d7e1f83100c34e",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-semantic-equivalence-within-type-1/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-semantic-equivalence-within-type-2",
+      "name": "datatypes-semantic-equivalence-within-type-2",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-semantic-equivalence-within-type-2",
+      "title": "As semantic-equivalence-within-type-1; the entailment works both ways.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-semantic-equivalence-within-type-2/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test003b.nt",
+          "declared_encoding": null,
+          "sha256": "416f1dcdedcc4b4adc2b7d7b20f0a4b880922e13649b0e6801d7e1f83100c34e",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/datatypes-semantic-equivalence-within-type-2/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test003a.nt",
+          "declared_encoding": null,
+          "sha256": "b67021c9e01ebfecfd92393d85e8612b083596d4deb30f61bd0547c4324fa4ca",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-semantic-equivalence-within-type-2/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-test008",
+      "name": "datatypes-test008",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-test008",
+      "title": "From decisions listed in http://lists.w3.org/Archives/Public/w3c-rdfcore-wg/2002Oct/0098.html",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-test008/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test008a.nt",
+          "declared_encoding": null,
+          "sha256": "9bc9cd6c91c375921e0e545decedc12864e7d5786195e2d2f0403bdf30305909",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/datatypes-test008/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test008b.nt",
+          "declared_encoding": null,
+          "sha256": "6b89268b40de2089aa61633045c10b788a481663c78d75d52e8b6be6c01712ee",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-test008/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-test009",
+      "name": "datatypes-test009",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-test009",
+      "title": "From decisions listed in http://lists.w3.org/Archives/Public/w3c-rdfcore-wg/2002Oct/0098.html",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-test009/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test009a.nt",
+          "declared_encoding": null,
+          "sha256": "e905e65bd88f2007e14d4a00ec82f0fbfcc875bea3e2be1c882c7452068ce43a",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/datatypes-test009/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test009b.nt",
+          "declared_encoding": null,
+          "sha256": "3ae1ecf21a7fea7c3236bb47c5b531bcd3fe6da099fde1e2b2f27c996a9db600",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-test009/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatypes-test010",
+      "name": "datatypes-test010",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#datatypes-test010",
+      "title": "From decisions listed in http://lists.w3.org/Archives/Public/w3c-rdfcore-wg/2002Oct/0098.html",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatypes-test010/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/test010.nt",
+          "declared_encoding": null,
+          "sha256": "3baea6fa598ff123a017c1ee0d4c4c3b05c7b2da0f79e13b676c7789a0b16350",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatypes-test010/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "double-infinity",
+      "name": "double-infinity",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#double-infinity",
+      "title": "Large xsd:double values are infinity.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/double-infinity/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/double-e400.ttl",
+          "declared_encoding": null,
+          "sha256": "45f9413dc5a7e1f3eec661bc3ec5099b41b14f6c2a02a024f178c2b21707a637",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/double-infinity/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "05db9fffe2825157e9b23db541f0f625d5bc1675962775d75c4e9e378ce4a839",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/double-infinity/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/double-e401.ttl",
+          "declared_encoding": null,
+          "sha256": "accafcfad9a7c4e9e563a8d427ec480fa3e44d81976b9c828195e7c02d542938",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/double-infinity/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "424e8eebcf0cdf2f53fc83e9e6ad441857f2ebe6d0d58250714c765c653c94c7",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "double-infinity/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#double"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "double-round-different",
+      "name": "double-round-different",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#double-round-different",
+      "title": "Rounding to different even xsd:double.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/double-round-different/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/double-9007199254740990-5.ttl",
+          "declared_encoding": null,
+          "sha256": "bb06b3f76e279cb903e2e5d4b11493852145e3c2191ae56d8f54ccb573149df8",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/double-round-different/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "49a7a5844cbf0d7dabf4a899fab4bbdd30610df0260678971a79274be6525685",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/double-round-different/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/double-9007199254740991-5.ttl",
+          "declared_encoding": null,
+          "sha256": "2c81a07ad29369e2d4061a839c313633ceaaf63c1c4ffa20b0d327de3683fe6a",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/double-round-different/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e27455a5a03316d9b0602d36e2f5b08fbbc8ceed426b46f65f254712ec0e6dc5",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "double-round-different/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#double"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "double-round-same",
+      "name": "double-round-same",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#double-round-same",
+      "title": "Rounding to same even xsd:double.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/double-round-same/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/double-9007199254740992-5.ttl",
+          "declared_encoding": null,
+          "sha256": "7ddd7495009d72a5747e4a0ba75cdbe1b03fc2064ea10fef6ecfc3aae8e57ee9",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/double-round-same/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d1fac0b93e34e665ee08150292854a96786188a0b810e30e6d84b288fb0b2739",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/double-round-same/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/double-9007199254740991-5.ttl",
+          "declared_encoding": null,
+          "sha256": "2c81a07ad29369e2d4061a839c313633ceaaf63c1c4ffa20b0d327de3683fe6a",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/double-round-same/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e27455a5a03316d9b0602d36e2f5b08fbbc8ceed426b46f65f254712ec0e6dc5",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "double-round-same/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#double"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "double-zero",
+      "name": "double-zero",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#double-zero",
+      "title": "Positive zero and negative zero are different in xsd:double.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/double-zero/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/double-positive-zero.ttl",
+          "declared_encoding": null,
+          "sha256": "b20bef4109f02c2209bc41b6575243d498682ae70ce11e993303aa6520c4806b",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/double-zero/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "42da9239a02b7a90965c827651dcbe58603e030e157267209a4e0596cea2f5fe",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/double-zero/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/double-negative-zero.ttl",
+          "declared_encoding": null,
+          "sha256": "062748f72f97ee6a8a4a55d2026ac5f59bb3d2525d0c99b2cc001fd8bdf35357",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/double-zero/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e9075f315500908c0df607bcd036c5d8e1a48de98e5d7da4f9a207740a21e89a",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "double-zero/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#double"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "float-infinity",
+      "name": "float-infinity",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#float-infinity",
+      "title": "Large xsd:float values are infinity.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/float-infinity/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/float-e400.ttl",
+          "declared_encoding": null,
+          "sha256": "9c24381b82c686c920334ed5a302075264fc46b9a120c89531d23addeb5970c7",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/float-infinity/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1d3ad7ed120860d6056f54fae97d82f4ee8bc4917b379318beeae071ad03cb8f",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/float-infinity/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/float-e401.ttl",
+          "declared_encoding": null,
+          "sha256": "a2864944f91d5d9d1fff66c74ba422685c62cb9f59ddf05484382fbc4d195146",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/float-infinity/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4fb329d1d009094fd8ceb4e93568ca8d6a3fcd6b8af4aa084deb9f8d93d2ad9b",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "float-infinity/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#float"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "float-round-different",
+      "name": "float-round-different",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#float-round-different",
+      "title": "Rounding to different even xsd:float.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/float-round-different/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/float-16777206-5.ttl",
+          "declared_encoding": null,
+          "sha256": "1b3671bb3885baee2d3a048f7776287293e5e5f6f919f99f0bb543a85136a2f5",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/float-round-different/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "bdc5a903fb2891b5a089d2c26b200faa7ec7b9fe11596eed00f54383c47e64d5",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/float-round-different/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/float-16777207-5.ttl",
+          "declared_encoding": null,
+          "sha256": "da24b47ca7c301f5e165f9f2de2302e04ee74ce5d8b16bcae7331987445a5779",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/float-round-different/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "02a0a6879d94b4dbb446ea2ec7283318b16f81d3e96c384da08bc0172eca5727",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "float-round-different/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#float"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "float-round-same",
+      "name": "float-round-same",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#float-round-same",
+      "title": "Rounding to same even xsd:float.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/float-round-same/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/float-16777206-5.ttl",
+          "declared_encoding": null,
+          "sha256": "1b3671bb3885baee2d3a048f7776287293e5e5f6f919f99f0bb543a85136a2f5",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/float-round-same/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "bdc5a903fb2891b5a089d2c26b200faa7ec7b9fe11596eed00f54383c47e64d5",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/float-round-same/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/float-16777205-5.ttl",
+          "declared_encoding": null,
+          "sha256": "a7b1de18ca3e9a7f0a615dd5fa84dc8b3a2bcb117a62d19a18fe6527f44d1c4c",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/float-round-same/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "54b239204f6a326e70799a1b07bd2f9cd6eaf0e9fb0e665695064e9461bc775b",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "float-round-same/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#float"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "float-zero",
+      "name": "float-zero",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#float-zero",
+      "title": "Positive zero and negative zero are different in xsd:float.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/float-zero/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/float-positive-zero.ttl",
+          "declared_encoding": null,
+          "sha256": "71280ba43ba560337da10cd5d093a858d570425e70717b578504e7ff5a413a5a",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/float-zero/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "38a48ff83e8d77c4792593c54b29c8782d4755ebad9924cbaad843d5d2c3a70e",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/float-zero/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/float-negative-zero.ttl",
+          "declared_encoding": null,
+          "sha256": "2f723e00bc24381bc21519e4d628034ac26e386121aa4c7979b3cf7b0a5e917b",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/float-zero/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "05e26ff551dcb661f63745d6213a5f03e5ae637079ffa25062f5e5519dd40174",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "float-zero/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#float"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "horst-01-subClassOf-intensional",
+      "name": "horst-01-subClassOf-intensional",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#horst-01-subClassOf-intensional",
+      "title": "rdfs:subClassOf has intensional semantics, not extensional.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/horst-01-subClassOf-intensional/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/horst-01/test001.ttl",
+          "declared_encoding": null,
+          "sha256": "853e0e79602e1eb2d921a713063146f0d920d197fded9f87f4c553ef53b8463f",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/horst-01-subClassOf-intensional/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "fde03ffbfb401fdc9fb7fbfe655840de76157d469a25d5bf131c898df47a8812",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/horst-01-subClassOf-intensional/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/horst-01/test002.ttl",
+          "declared_encoding": null,
+          "sha256": "938aae664f061ef9eba34a1ed7854d414b91d44c9772125411ff337a3c328fc1",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/horst-01-subClassOf-intensional/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "781c6b81143cda7a7a6d1df469a263b75d946a7b82adb403fe2e055b19857260",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "horst-01-subClassOf-intensional/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "horst-01-subPropertyOf-intensional",
+      "name": "horst-01-subPropertyOf-intensional",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#horst-01-subPropertyOf-intensional",
+      "title": "rdfs:subPropertyOf has intensional semantics, not extensional.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/horst-01-subPropertyOf-intensional/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/horst-01/test003.ttl",
+          "declared_encoding": null,
+          "sha256": "8a2630640f08aedf3ee03ff44548557a1badb87b8c728d2f6c9028d4af13dd5d",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/horst-01-subPropertyOf-intensional/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "df24269f1725912c00cb54ac6988c90065769433d3bb9a1ebcc5fae70bd62533",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/horst-01-subPropertyOf-intensional/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/horst-01/test004.ttl",
+          "declared_encoding": null,
+          "sha256": "5a4548c39b278a8c6adb35d25aac2b995bf484f4ed344c74b3314805f9f16987",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/horst-01-subPropertyOf-intensional/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "fdb1d763cb0ce5c706a7f4f3fd043d2de184fabf10e41ab4735c206bf7a9a4d0",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "horst-01-subPropertyOf-intensional/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#integer",
+            "http://www.w3.org/2001/XMLSchema#string"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "literal-type",
+      "name": "literal-type",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#literal-type",
+      "title": "Literals denote instances of their datatype.",
+      "origin": "w3c-draft",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/literal-type/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/literal-type1.ttl",
+          "declared_encoding": null,
+          "sha256": "1f8bc465c44d105a9525eef89a2481f5b6ee0c988865edf72c5a20bd74677923",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/literal-type/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8481679f07a43dd8f09608ca5f6f6568ec054866458d72f1d1a3560cd494be13",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/literal-type/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/datatypes/literal-type2.ttl",
+          "declared_encoding": null,
+          "sha256": "5a80b6019f5b6b018c53f341c0d879f12fd53f6e8f785ac869b623a6818a2ad4",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/literal-type/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0ca1c43c04d08b4d4ad1cf930a574246d750199008e9c95bd262b6ce3f8326c9",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "literal-type/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdf-charmod-uris-test003",
+      "name": "rdf-charmod-uris-test003",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdf-charmod-uris-test003",
+      "title": "An international URI ref and its %-escaped form label different nodes in the graph. No model theoretic relationship holds between them.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdf-charmod-uris-test003/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdf-charmod-uris/test001.ttl",
+          "declared_encoding": null,
+          "sha256": "e1f8bd5f23ba7c46d40235b9b97d801e465d053ace44196e47baa8c1ee56dbfc",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/rdf-charmod-uris-test003/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a281172eba97a43e18fc298ca32cddb9332055b345ac8a10a0bf8ab4a5cf0b2e",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdf-charmod-uris-test003/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdf-charmod-uris/test002.ttl",
+          "declared_encoding": null,
+          "sha256": "61904d654cb17973d8c1a142832a67fd03acc615547cb860202301550456499c",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/rdf-charmod-uris-test003/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "da0d910e23c04d8ff5f0b470d3b381a033f87f150dd431f4e956206d6381a9ce",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdf-charmod-uris-test003/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdf-charmod-uris-test004",
+      "name": "rdf-charmod-uris-test004",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdf-charmod-uris-test004",
+      "title": "An international URI ref and its %-escaped form label different nodes in the graph. No model theoretic relationship holds between them.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdf-charmod-uris-test004/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdf-charmod-uris/test002.ttl",
+          "declared_encoding": null,
+          "sha256": "61904d654cb17973d8c1a142832a67fd03acc615547cb860202301550456499c",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/rdf-charmod-uris-test004/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "da0d910e23c04d8ff5f0b470d3b381a033f87f150dd431f4e956206d6381a9ce",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdf-charmod-uris-test004/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdf-charmod-uris/test001.ttl",
+          "declared_encoding": null,
+          "sha256": "e1f8bd5f23ba7c46d40235b9b97d801e465d053ace44196e47baa8c1ee56dbfc",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/rdf-charmod-uris-test004/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a281172eba97a43e18fc298ca32cddb9332055b345ac8a10a0bf8ab4a5cf0b2e",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdf-charmod-uris-test004/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfms-seq-representation-test002",
+      "name": "rdfms-seq-representation-test002",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfms-seq-representation-test002",
+      "title": "Statement of the MT closure rule.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfms-seq-representation-test002/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-seq-representation/empty.nt",
+          "declared_encoding": null,
+          "sha256": "4dc3563bfdc9245c90565c1403b7d5005c73270f2a7976b602d4313550c7fbd7",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfms-seq-representation-test002/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-seq-representation/test002.nt",
+          "declared_encoding": null,
+          "sha256": "14fb1f0715b49d6494d7479750df90790c3b2465835ed2f65ecb39ea0c3f95ef",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfms-seq-representation-test002/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfms-seq-representation-test003",
+      "name": "rdfms-seq-representation-test003",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfms-seq-representation-test003",
+      "title": "Statement of the MT closure rule.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfms-seq-representation-test003/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-seq-representation/test003a.nt",
+          "declared_encoding": null,
+          "sha256": "b7f6023e1132f8512e1fe99c1cc57b50b9b31bd89e2d3f9b9ec4f17521f47014",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfms-seq-representation-test003/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-seq-representation/test003b.nt",
+          "declared_encoding": null,
+          "sha256": "09c4c9a689042c97ba9f177065e8d9748cf05cd359b486f1474f394bf906746f",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfms-seq-representation-test003/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfms-seq-representation-test004",
+      "name": "rdfms-seq-representation-test004",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfms-seq-representation-test004",
+      "title": "Statement of the MT closure rule.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfms-seq-representation-test004/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-seq-representation/empty.nt",
+          "declared_encoding": null,
+          "sha256": "4dc3563bfdc9245c90565c1403b7d5005c73270f2a7976b602d4313550c7fbd7",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfms-seq-representation-test004/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-seq-representation/test004.nt",
+          "declared_encoding": null,
+          "sha256": "facaa54bc25f68264c32c063b38adf37ae0b8c643c7101fbc9ba601a9c56ae92",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfms-seq-representation-test004/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfms-xmllang-test007a",
+      "name": "rdfms-xmllang-test007a",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfms-xmllang-test007a",
+      "title": "Plain literals are distinguishable on the basis of language tags.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfms-xmllang-test007a/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-xmllang/test007a.nt",
+          "declared_encoding": null,
+          "sha256": "1461336e714eaca7c3fa18d38b0e376afb4f39a33e4129fbf8653cf41b33f322",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfms-xmllang-test007a/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-xmllang/test007b.nt",
+          "declared_encoding": null,
+          "sha256": "c2e1aa24da6f21a1e4613702c8162f6ae9236bb629b888795ed4f6f41b925ffd",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfms-xmllang-test007a/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfms-xmllang-test007b",
+      "name": "rdfms-xmllang-test007b",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfms-xmllang-test007b",
+      "title": "Plain literals are distinguishable on the basis of language tags.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfms-xmllang-test007b/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-xmllang/test007b.nt",
+          "declared_encoding": null,
+          "sha256": "c2e1aa24da6f21a1e4613702c8162f6ae9236bb629b888795ed4f6f41b925ffd",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfms-xmllang-test007b/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-xmllang/test007c.nt",
+          "declared_encoding": null,
+          "sha256": "7fde25e457808efd3e6a01e2d33aca9cd94d3183758f75c8d24775acfac715b6",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfms-xmllang-test007b/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfms-xmllang-test007c",
+      "name": "rdfms-xmllang-test007c",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfms-xmllang-test007c",
+      "title": "Plain literals are distinguishable on the basis of language tags.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfms-xmllang-test007c/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-xmllang/test007c.nt",
+          "declared_encoding": null,
+          "sha256": "7fde25e457808efd3e6a01e2d33aca9cd94d3183758f75c8d24775acfac715b6",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfms-xmllang-test007c/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfms-xmllang/test007a.nt",
+          "declared_encoding": null,
+          "sha256": "1461336e714eaca7c3fa18d38b0e376afb4f39a33e4129fbf8653cf41b33f322",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfms-xmllang-test007c/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "semantics": [
+            "rdf11-simple-entailment",
+            "rdf12-simple-entailment"
+          ],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfs-container-membership-superProperty-test001",
+      "name": "rdfs-container-membership-superProperty-test001",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfs-container-membership-superProperty-test001",
+      "title": "While it is a superproperty, `_:a <rdfs:contains (@@member?)> _:b .` does NOT entail `_:a <rdf:_n> _:b . for any _n.`",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfs-container-membership-superProperty-test001/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-container-membership-superProperty/not1P.ttl",
+          "declared_encoding": null,
+          "sha256": "b38c69cf42ef99bbfa21e42f0dd09923ce05ef9c6a613b25f4b5debfc78d3282",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/rdfs-container-membership-superProperty-test001/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "38f0d1ab8f87686140aedfc613430146f67ccad11707d2b7ba783e056dbb465d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfs-container-membership-superProperty-test001/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-container-membership-superProperty/not1C.ttl",
+          "declared_encoding": null,
+          "sha256": "c6bc8f0f2080eb31c5086d74ea62c37bcf5abec6b2a483bd97ccd7e1ccc49289",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/rdfs-container-membership-superProperty-test001/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "acf9f98f175d46058a19bb563011dc90a2c52a0aa557914b97499be48ff6746b",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfs-container-membership-superProperty-test001/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfs-domain-and-range-intensionality-domain",
+      "name": "rdfs-domain-and-range-intensionality-domain",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfs-domain-and-range-intensionality-domain",
+      "title": "RDF Semantics defines rdfs:range to have an intensional reading of domain. However, semantic extensions may give an extensional reading to domain. The premise/conclusion pair is a non-entailment for RDFS reasoning, but may hold in semantic extensions.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfs-domain-and-range-intensionality-domain/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-domain-and-range/premises006.ttl",
+          "declared_encoding": null,
+          "sha256": "7a566614fcfe9513cfd40b1cf52a545c923f2ccf9fd8e9536577e2bbd2a8e4d9",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/rdfs-domain-and-range-intensionality-domain/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0839e0c9d00336fea3a58b36f59f287f52832e117d47403dc77b496058f1da88",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfs-domain-and-range-intensionality-domain/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-domain-and-range/nonconclusions006.ttl",
+          "declared_encoding": null,
+          "sha256": "212ac49c43b2c9ba2b740c6433efeaa3fd977d5204a1257b4592a598cd768ca7",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/rdfs-domain-and-range-intensionality-domain/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9ff8412345a6caad55cc6d8e2c48dfb270ceef11cbbec4b1c1d26820693771fd",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfs-domain-and-range-intensionality-domain/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfs-domain-and-range-intensionality-range",
+      "name": "rdfs-domain-and-range-intensionality-range",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfs-domain-and-range-intensionality-range",
+      "title": "RDF Semantics defines rdfs:range to have an intensional reading. However, semantic extensions may give an extensional reading to range. The premise/conclusion pair is a non-entailment for RDFS reasoning, but may hold in semantic extensions.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfs-domain-and-range-intensionality-range/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-domain-and-range/premises005.ttl",
+          "declared_encoding": null,
+          "sha256": "85b9e75052bf42551e8117ccf4adcbc288e444daed3c1880ff133eda700d9a5e",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/rdfs-domain-and-range-intensionality-range/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1c0ef6dd2a4a5bcb0f1705d1fc685907bfc1aa016cff2597ec9fe814d8a1875b",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfs-domain-and-range-intensionality-range/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-domain-and-range/nonconclusions005.ttl",
+          "declared_encoding": null,
+          "sha256": "8f793b92a1eaa4e05b337446555f76c16e021494e37dad98093490a4ed300983",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/rdfs-domain-and-range-intensionality-range/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "ba72339e79caee20139ef12b96f0ad3742d5707def7592a564965659131305c1",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfs-domain-and-range-intensionality-range/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfs-entailment-test001",
+      "name": "rdfs-entailment-test001",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfs-entailment-test001",
+      "title": "Indicating a simple inconsistency drawn from RDFS. RDFS can only produce inconsistencies through badly-formed XMLLiteral datatypes. rdf:XMLLiteral support is no longer mandatory.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfs-entailment-test001/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-entailment/test001.nt",
+          "declared_encoding": null,
+          "sha256": "0f5e3593d0c2390cd87b3fba01d35e2bd15ac0beee05cc395304051949036065",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfs-entailment-test001/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfs-entailment-test002",
+      "name": "rdfs-entailment-test002",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfs-entailment-test002",
+      "title": "Datatype clashes can occur in RDFS entailment. Use to be from an inconsistent graph, any entailment can be drawn. This is an example.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfs-entailment-test002/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-entailment/test002p.nt",
+          "declared_encoding": null,
+          "sha256": "269eb81cfe94e1a7505df82f9c1ff57787726a84e21398640baf92acece5e91c",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfs-entailment-test002/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+            "http://www.w3.org/2001/XMLSchema#string"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfs-no-cycles-in-subClassOf-test001",
+      "name": "rdfs-no-cycles-in-subClassOf-test001",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfs-no-cycles-in-subClassOf-test001",
+      "title": "Cycles are permitted in subClassOf; therefore, no error occurs and the following entailment holds trivially.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfs-no-cycles-in-subClassOf-test001/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-no-cycles-in-subClassOf/test001.ttl",
+          "declared_encoding": null,
+          "sha256": "ddc1a0f5364e58f0375b58894e2c990e1fd12d5f7d422c1259690deba748fd39",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/rdfs-no-cycles-in-subClassOf-test001/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0c6fa511398d7304a1b339aa366d8660e111592a6b1cb0d1f5425e1e4df87fb6",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfs-no-cycles-in-subClassOf-test001/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-no-cycles-in-subClassOf/test001.nt",
+          "declared_encoding": null,
+          "sha256": "e66ee755c0e9171f7e549d5164b6b9ca5ad96aa292aa4a122a1a501d39edbc90",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfs-no-cycles-in-subClassOf-test001/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfs-no-cycles-in-subPropertyOf-test001",
+      "name": "rdfs-no-cycles-in-subPropertyOf-test001",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfs-no-cycles-in-subPropertyOf-test001",
+      "title": "Cycles are permitted in subPropertyOf; therefore, no error occurs and the following entailment holds trivially.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfs-no-cycles-in-subPropertyOf-test001/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-no-cycles-in-subPropertyOf/test001.ttl",
+          "declared_encoding": null,
+          "sha256": "96a920a10397d18ef504daa5a1971e5c7df396eec8c9061f6349d3adb4d15cbd",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/rdfs-no-cycles-in-subPropertyOf-test001/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "fd2a36ced71d5372b272082e9903b8127da6e0906c07aa9b0880c43d5c6c3310",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfs-no-cycles-in-subPropertyOf-test001/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-no-cycles-in-subPropertyOf/test001.nt",
+          "declared_encoding": null,
+          "sha256": "33670675339b6782e70ad6b1e912a7858bf6b959fcbbca76e6c8cb489225efec",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfs-no-cycles-in-subPropertyOf-test001/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfs-subClassOf-a-Property-test001",
+      "name": "rdfs-subClassOf-a-Property-test001",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfs-subClassOf-a-Property-test001",
+      "title": "an instance of the Property class may have an rdfs:subClassOf property. the meaning of such a property is defined by the model theory. The wording of the formal resolution is a bit bare, so let me add a few words of explanation. What this means is that a resource can be both a class and a property. This test is encoded as follows: a Property may have a subclass (that is, such an RDF graph is satisfiable)",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfs-subClassOf-a-Property-test001/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-subClassOf-a-Property/test001.nt",
+          "declared_encoding": null,
+          "sha256": "bf29c9d8dff01e17b35ccd0a4ebffc7a7c387f6559cd9202991ad251b3f8c538",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfs-subClassOf-a-Property-test001/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rdfs-subPropertyOf-semantics-test001",
+      "name": "rdfs-subPropertyOf-semantics-test001",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#rdfs-subPropertyOf-semantics-test001",
+      "title": "The inheritance semantics of the subPropertyOf relationship needs to be clarified. => subProperties inherit conjunctively the domain and range of their superproperties",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/rdfs-subPropertyOf-semantics-test001/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-subPropertyOf-semantics/test001.nt",
+          "declared_encoding": null,
+          "sha256": "5bf4d8c69c1ea315a33cdb076838b1ffff2ed18d9d4d1c0f2f74406ae9b1ae5f",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/rdfs-subPropertyOf-semantics-test001/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/rdfs-subPropertyOf-semantics/test002.nt",
+          "declared_encoding": null,
+          "sha256": "6413947366cb0603f630d6f3f1a928b3fa08db427de39ccc65509dc8bfa55729",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rdfs-subPropertyOf-semantics-test001/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "statement-entailment-test001",
+      "name": "statement-entailment-test001",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#statement-entailment-test001",
+      "title": "RDFCore WG RESOLVED that a reified statement was a stating, not a statement. The following entailment does not, therefore, hold.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/statement-entailment-test001/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/statement-entailment/test001a.nt",
+          "declared_encoding": null,
+          "sha256": "a73d0bfb8360002645ccd2bdbf98ef86393efbc20f2e4a672fc9e88b91ba03b9",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/statement-entailment-test001/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/statement-entailment/test001b.nt",
+          "declared_encoding": null,
+          "sha256": "22dbaaeef59fd9d79bd2410fbbcde7b3729dd9d6c8d94aa040e295cfefb3c398",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "statement-entailment-test001/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "statement-entailment-test002",
+      "name": "statement-entailment-test002",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#statement-entailment-test002",
+      "title": "RDFCore WG RESOLVED that a statement does NOT entail its reification. The following entailment does not, therefore, hold.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/statement-entailment-test002/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/statement-entailment/test002a.nt",
+          "declared_encoding": null,
+          "sha256": "128a286d6dae9f47b1dc3a40f60e457e2062c0e3ba14e887854f118f164d0442",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/statement-entailment-test002/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/statement-entailment/test002b.nt",
+          "declared_encoding": null,
+          "sha256": "523421b618b72f432525f585d575c93ff281872c127b436083528e50830e4f48",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "statement-entailment-test002/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "statement-entailment-test003",
+      "name": "statement-entailment-test003",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#statement-entailment-test003",
+      "title": "RDFCore WG RESOLVED that a reified statement was a stating, not a statement. The following entailment does not, therefore, hold. This is the same as test001, but using RDFS-entailment.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/statement-entailment-test003/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/statement-entailment/test001a.nt",
+          "declared_encoding": null,
+          "sha256": "a73d0bfb8360002645ccd2bdbf98ef86393efbc20f2e4a672fc9e88b91ba03b9",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/statement-entailment-test003/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/statement-entailment/test001b.nt",
+          "declared_encoding": null,
+          "sha256": "22dbaaeef59fd9d79bd2410fbbcde7b3729dd9d6c8d94aa040e295cfefb3c398",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "statement-entailment-test003/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "statement-entailment-test004",
+      "name": "statement-entailment-test004",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#statement-entailment-test004",
+      "title": "RDFCore WG RESOLVED that a statement does NOT entail its reification. The following entailment does not, therefore, hold. This is the same as test002, but using RDFS-entailment.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/statement-entailment-test004/premise.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/statement-entailment/test002a.nt",
+          "declared_encoding": null,
+          "sha256": "128a286d6dae9f47b1dc3a40f60e457e2062c0e3ba14e887854f118f164d0442",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/statement-entailment-test004/goal.nt",
+          "media_type": "application/n-triples",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/statement-entailment/test002b.nt",
+          "declared_encoding": null,
+          "sha256": "523421b618b72f432525f585d575c93ff281872c127b436083528e50830e4f48",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "statement-entailment-test004/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "tex-01-language-tag-case-1",
+      "name": "tex-01-language-tag-case-1",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#tex-01-language-tag-case-1",
+      "title": "The case of the language tag is not significant.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/tex-01-language-tag-case-1/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/tex-01/test001.ttl",
+          "declared_encoding": null,
+          "sha256": "3578a67916a9d13ceb07c61e3eddacc78f9988f31b9557f28f643cc0179b7155",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/tex-01-language-tag-case-1/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b61468311999f7aee01886e0e1c665efd94c90b149ec4f04e566a45de0cb315d",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/tex-01-language-tag-case-1/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/tex-01/test002.ttl",
+          "declared_encoding": null,
+          "sha256": "6143831b13c37b5e294e335d8b2c0f4ffa061d7748fc5fbc286ba24225e4ba3f",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/tex-01-language-tag-case-1/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b0f286e525af63f12e5d799f56192681b6a58e09256a747c266aa73733b9cbab",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "tex-01-language-tag-case-1/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "tex-01-language-tag-case-2",
+      "name": "tex-01-language-tag-case-2",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#tex-01-language-tag-case-2",
+      "title": "The case of the language tag is not significant.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/tex-01-language-tag-case-2/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/tex-01/test002.ttl",
+          "declared_encoding": null,
+          "sha256": "6143831b13c37b5e294e335d8b2c0f4ffa061d7748fc5fbc286ba24225e4ba3f",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/tex-01-language-tag-case-2/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b0f286e525af63f12e5d799f56192681b6a58e09256a747c266aa73733b9cbab",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/tex-01-language-tag-case-2/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/tex-01/test001.ttl",
+          "declared_encoding": null,
+          "sha256": "3578a67916a9d13ceb07c61e3eddacc78f9988f31b9557f28f643cc0179b7155",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/tex-01-language-tag-case-2/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b61468311999f7aee01886e0e1c665efd94c90b149ec4f04e566a45de0cb315d",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "tex-01-language-tag-case-2/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "xmlsch-02-whitespace-facet-1",
+      "name": "xmlsch-02-whitespace-facet-1",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#xmlsch-02-whitespace-facet-1",
+      "title": "A well-formed typed literal is not related to an ill-formed literal. Even if they only differ by whitespace.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/xmlsch-02-whitespace-facet-1/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/xmlsch-02/test001.ttl",
+          "declared_encoding": null,
+          "sha256": "a97fd3132ff2553aa24118ab5f2b37c707c9d30edda0b467d402c618829cbcdc",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/xmlsch-02-whitespace-facet-1/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c3160df06fdc24c40efdeeae5d88b0d0733591a11f7f3cc2517598d07e0fe869",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        },
+        {
+          "name": "goal",
+          "path": "cases/xmlsch-02-whitespace-facet-1/goal.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/xmlsch-02/test002.ttl",
+          "declared_encoding": null,
+          "sha256": "9109dc44ee7dc3d0fc86286e9cc40fc9776f832b5e3e08a5b8d6ed4a9223d85a",
+          "derived_from": null
+        },
+        {
+          "name": "goal-nt",
+          "path": "cases/xmlsch-02-whitespace-facet-1/goal.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "694b900c43d9dfc9ef6dd047675ae930ac904c11e96543f310feace8c5f7e549",
+          "derived_from": {
+            "document": "goal",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "xmlsch-02-whitespace-facet-1/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#int"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "xmlsch-02-whitespace-facet-2",
+      "name": "xmlsch-02-whitespace-facet-2",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#xmlsch-02-whitespace-facet-2",
+      "title": "A well-formed typed literal is not related to an ill-formed literal. Even if they only differ by whitespace. Ill-formed datatyped literals now are inconsistent. Used to be negative entailment to <xmlsch-02/test001.ttl> .",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/xmlsch-02-whitespace-facet-2/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/xmlsch-02/test002.ttl",
+          "declared_encoding": null,
+          "sha256": "9109dc44ee7dc3d0fc86286e9cc40fc9776f832b5e3e08a5b8d6ed4a9223d85a",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/xmlsch-02-whitespace-facet-2/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "694b900c43d9dfc9ef6dd047675ae930ac904c11e96543f310feace8c5f7e549",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "xmlsch-02-whitespace-facet-2/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#int"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "xmlsch-02-whitespace-facet-4",
+      "name": "xmlsch-02-whitespace-facet-4",
+      "iri": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/manifest.ttl#xmlsch-02-whitespace-facet-4",
+      "title": "An integer with whitespace is ill-formed. Ill-formed datatyped literals now are inconsistent. Used to be negative entailment.",
+      "origin": "w3c-approved",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/xmlsch-02-whitespace-facet-4/premise.ttl",
+          "media_type": "text/turtle",
+          "base": "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/xmlsch-02/test002.ttl",
+          "declared_encoding": null,
+          "sha256": "9109dc44ee7dc3d0fc86286e9cc40fc9776f832b5e3e08a5b8d6ed4a9223d85a",
+          "derived_from": null
+        },
+        {
+          "name": "premise-nt",
+          "path": "cases/xmlsch-02-whitespace-facet-4/premise.derived.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "694b900c43d9dfc9ef6dd047675ae930ac904c11e96543f310feace8c5f7e549",
+          "derived_from": {
+            "document": "premise",
+            "tool": "rdflib",
+            "version": "7.6.0"
+          }
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "xmlsch-02-whitespace-facet-4/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "semantics": [
+            "rdfs11",
+            "rdfs12"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#int"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

@@ -1,0 +1,2 @@
+<http://example.org/a> <http://example.org/p> <http://example.org/b> .
+_:b0 <http://example.org/q> <http://example.org/c> .

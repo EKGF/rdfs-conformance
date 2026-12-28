@@ -1,0 +1,26 @@
+Tests of the W3C for the semantics of RDF 1.2, one file per document
+=====================================================================
+
+Original:
+    https://github.com/w3c/rdf-tests/tree/d50a26826f57e04c356d5c30f47fc03125d2a370/rdf/rdf12/rdf-semantics
+    of 2026-12-21
+
+Copyright © 2026 World Wide Web Consortium and the contributors of the tests.
+Distributed by them under both the W3C Test Suite License and the W3C 3-clause
+BSD License. LICENSE has the text of both. This folder uses the second.
+
+Copies of the original
+----------------------
+The files in cases/ that do not end in ".derived.nt" are exact copies. Do not
+change them. Where a test is wrong, index.json gets an erratum and the file
+stays as it is.
+
+Works derived from the original
+-------------------------------
+The files that end in ".derived.nt" have the same facts as the Turtle file next
+to them, in N-Triples. A program wrote them; index.json has its name and version.
+index.json was made from the manifest of the original. These files are not tests
+of the W3C.
+
+This folder is not a test suite issued by the W3C, and the W3C does not endorse
+it.

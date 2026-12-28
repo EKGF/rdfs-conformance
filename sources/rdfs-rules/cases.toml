@@ -1,0 +1,1030 @@
+# The cases of the suite rdfs-rules, in Turtle without its prefixes. scripts/write_rules.py makes the suite from them.
+#
+# kind       what is right: `entails` and `not-entails` ask about the goal, `consistent` and `inconsistent` about the premise
+# regime     simple, rdf or rdfs. Without it: rdfs
+# versions   the versions of RDF for which that is so. Without it: both
+# datatypes  the recognized datatypes, besides the required ones. Without it: none
+# step       how much is needed to find it, see scripts/semantics.py. Without it: patterns. One value, or one for each version
+#
+# An id that starts with the name of a rule is about that rule: without it, the result is not found. The title of a negative
+# case says why nothing follows. scripts/check_results.py proves the results.
+
+# ---------------------------------------------------------------------------------------------- The rules of RDF
+
+[[case]]
+id = "rdfD1-text"
+title = 'A text is something in xsd:string'
+regime = "rdf"
+premise = ':a :p "x" .'
+kind = "entails"
+goal = ':a :p _:x . _:x a xsd:string'
+
+[[case]]
+id = "rdfD1-text-with-language"
+title = 'A text with a language is something in rdf:langString'
+regime = "rdf"
+premise = ':a :p "x"@en .'
+kind = "entails"
+goal = ':a :p _:x . _:x a rdf:langString'
+
+[[case]]
+id = "rdfD1-text-with-direction"
+title = 'A text with a language and a direction is something in rdf:dirLangString'
+regime = "rdf"
+versions = ["1.2"]
+premise = ':a :p "x"@en--ltr .'
+kind = "entails"
+goal = ':a :p _:x . _:x a rdf:dirLangString'
+
+[[case]]
+id = "rdfD1-chosen-datatype"
+title = 'The value of a literal is in its datatype, if that is recognized'
+regime = "rdf"
+datatypes = ["xsd:integer"]
+premise = ':a :p 7 .'
+kind = "entails"
+goal = ':a :p _:x . _:x a xsd:integer'
+
+[[case]]
+id = "rdfD1-inside-triple-term"
+title = 'It holds for a text inside a triple term too'
+regime = "rdf"
+versions = ["1.2"]
+premise = ':a :p <<( :b :q "x" )>> .'
+kind = "entails"
+goal = ':a :p <<( :b :q _:x )>> . _:x a xsd:string'
+
+[[case]]
+id = "rdfD1a-text"
+title = 'There are texts, whatever the graph says'
+regime = "rdf"
+premise = ''
+kind = "entails"
+goal = '_:x a xsd:string'
+step = { "1.1" = "values", "1.2" = "patterns" }
+
+[[case]]
+id = "rdfD1a-chosen-datatype"
+title = 'A recognized datatype has values, whatever the graph says'
+regime = "rdf"
+datatypes = ["xsd:byte"]
+premise = ''
+kind = "entails"
+goal = '_:x a xsd:byte'
+step = { "1.1" = "values", "1.2" = "patterns" }
+
+[[case]]
+id = "rdfD2"
+title = 'What stands between a subject and a value is a property'
+regime = "rdf"
+premise = ':a :p :b .'
+kind = "entails"
+goal = ':p a rdf:Property'
+
+[[case]]
+id = "rdfD2-inside-triple-term"
+title = 'What stands in the middle of a triple term is a property, although nobody claims the triple'
+regime = "rdf"
+versions = ["1.2"]
+premise = ':a :p <<( :b :q :c )>> .'
+kind = "entails"
+goal = ':q a rdf:Property'
+
+[[case]]
+id = "rdfD2-deep-inside-triple-term"
+title = 'The same in a triple term inside a triple term'
+regime = "rdf"
+versions = ["1.2"]
+premise = ':a :p <<( :b :q <<( :c :r :d )>> )>> .'
+kind = "entails"
+goal = ':r a rdf:Property'
+
+# --------------------------------------------------------------------------------------------- The rules of RDFS
+
+[[case]]
+id = "rdfs1"
+title = 'The required datatypes are datatypes'
+premise = ''
+kind = "entails"
+goal = 'xsd:string a rdfs:Datatype . rdf:langString a rdfs:Datatype'
+
+[[case]]
+id = "rdfs1-text-with-direction"
+title = 'RDF 1.2 also requires rdf:dirLangString'
+versions = ["1.2"]
+premise = ''
+kind = "entails"
+goal = 'rdf:dirLangString a rdfs:Datatype'
+
+[[case]]
+id = "rdfs1-chosen-datatype"
+title = 'Each recognized datatype is a datatype'
+datatypes = ["xsd:byte"]
+premise = ''
+kind = "entails"
+goal = 'xsd:byte a rdfs:Datatype'
+
+[[case]]
+id = "rdfs2"
+title = 'Who has the property is in its domain'
+premise = ':p rdfs:domain :C . :a :p :b .'
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "rdfs3"
+title = 'What the property leads to is in its range'
+premise = ':p rdfs:range :C . :a :p :b .'
+kind = "entails"
+goal = ':b a :C'
+
+[[case]]
+id = "rdfs3-text"
+title = 'The value is in the range if it is a text too'
+premise = ':p rdfs:range :C . :a :p "x" .'
+kind = "entails"
+goal = ':a :p _:x . _:x a :C'
+
+[[case]]
+id = "rdfs4-subject"
+title = 'Everything that is a subject is a resource'
+premise = ':a :p :b .'
+kind = "entails"
+goal = ':a a rdfs:Resource'
+
+[[case]]
+id = "rdfs4-value"
+title = 'Everything that is a value is a resource'
+premise = ':a :p :b .'
+kind = "entails"
+goal = ':b a rdfs:Resource'
+
+[[case]]
+id = "rdfs4-not-in-the-graph"
+title = 'A name is a resource, although the graph does not have it'
+premise = ''
+kind = "entails"
+goal = ':a a rdfs:Resource'
+step = "patterns"
+
+[[case]]
+id = "rdfs4-inside-triple-term"
+title = 'Names inside a triple term are resources'
+versions = ["1.2"]
+premise = ':a :p <<( :b :q :c )>> .'
+kind = "entails"
+goal = ':b a rdfs:Resource . :c a rdfs:Resource'
+
+[[case]]
+id = "rdfs5"
+title = 'A property below a property below a third one is below the third one'
+premise = ':p rdfs:subPropertyOf :q . :q rdfs:subPropertyOf :r .'
+kind = "entails"
+goal = ':p rdfs:subPropertyOf :r'
+
+[[case]]
+id = "rdfs6"
+title = 'Each property is below itself'
+premise = ':p a rdf:Property .'
+kind = "entails"
+goal = ':p rdfs:subPropertyOf :p'
+
+[[case]]
+id = "rdfs7"
+title = 'What holds for a property holds for the properties above it'
+premise = ':p rdfs:subPropertyOf :q . :a :p :b .'
+kind = "entails"
+goal = ':a :q :b'
+
+[[case]]
+id = "rdfs7-text"
+title = 'It holds for a text as value too'
+premise = ':p rdfs:subPropertyOf :q . :a :p "x"@en .'
+kind = "entails"
+goal = ':a :q "x"@en'
+
+[[case]]
+id = "rdfs7-triple-term"
+title = 'It holds for a triple term as value too'
+versions = ["1.2"]
+premise = ':p rdfs:subPropertyOf :q . :a :p <<( :b :r :c )>> .'
+kind = "entails"
+goal = ':a :q <<( :b :r :c )>>'
+
+[[case]]
+id = "rdfs8"
+title = 'Each class is below rdfs:Resource'
+premise = ':C a rdfs:Class .'
+kind = "entails"
+goal = ':C rdfs:subClassOf rdfs:Resource'
+
+[[case]]
+id = "rdfs9"
+title = 'What is in a class is in the classes above it'
+premise = ':C rdfs:subClassOf :D . :a a :C .'
+kind = "entails"
+goal = ':a a :D'
+
+[[case]]
+id = "rdfs10"
+title = 'Each class is below itself'
+premise = ':C a rdfs:Class .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :C'
+
+[[case]]
+id = "rdfs11"
+title = 'A class below a class below a third one is below the third one'
+premise = ':C rdfs:subClassOf :D . :D rdfs:subClassOf :E .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :E'
+
+[[case]]
+id = "rdfs12"
+title = 'Each property for the members of a container is below rdfs:member'
+premise = ':p a rdfs:ContainerMembershipProperty .'
+kind = "entails"
+goal = ':p rdfs:subPropertyOf rdfs:member'
+
+[[case]]
+id = "rdfs13"
+title = 'Each datatype is below rdfs:Literal'
+premise = ':D a rdfs:Datatype .'
+kind = "entails"
+goal = ':D rdfs:subClassOf rdfs:Literal'
+
+[[case]]
+id = "rdfs14"
+title = 'A triple term is a proposition'
+versions = ["1.2"]
+premise = ':a :p <<( :b :q :c )>> .'
+kind = "entails"
+goal = ':a :p _:x . _:x a rdfs:Proposition'
+
+[[case]]
+id = "rdfs14-inner-and-outer"
+title = 'A triple term inside a triple term is a proposition, and so is the outer one'
+versions = ["1.2"]
+premise = ':a :p <<( :b :q <<( :c :r :d )>> )>> .'
+kind = "entails"
+goal = ':a :p <<( :b :q _:x )>> , _:y . _:x a rdfs:Proposition . _:y a rdfs:Proposition'
+
+[[case]]
+id = "rdfs14a"
+title = 'There is a proposition, whatever the graph says'
+versions = ["1.2"]
+premise = ''
+kind = "entails"
+goal = '_:x a rdfs:Proposition'
+
+# --------------------------------------------------------------------------------------------- Rules that work together
+
+[[case]]
+id = "together-domain-range-class"
+title = 'Properties, their domain and range, and classes, one after the other'
+premise = ':p rdfs:subPropertyOf :q . :q rdfs:domain :C . :q rdfs:range :D . :C rdfs:subClassOf :E . :a :p :b .'
+kind = "entails"
+goal = ':a :q :b . :a a :C , :E . :b a :D'
+
+[[case]]
+id = "together-word-for-is-a"
+title = 'A property of our own below rdf:type puts things in classes'
+premise = ':isA rdfs:subPropertyOf rdf:type . :a :isA :C . :C rdfs:subClassOf :D .'
+kind = "entails"
+goal = ':a a :D'
+
+[[case]]
+id = "together-word-for-below"
+title = 'A property of our own below rdfs:subClassOf makes a hierarchy of classes'
+premise = ':kindOf rdfs:subPropertyOf rdfs:subClassOf . :C :kindOf :D . :D :kindOf :E . :a a :C .'
+kind = "entails"
+goal = ':a a :E'
+
+[[case]]
+id = "together-word-for-below-a-property"
+title = 'A property of our own below rdfs:subPropertyOf makes a hierarchy of properties'
+premise = ':narrower rdfs:subPropertyOf rdfs:subPropertyOf . :p :narrower :q . :a :p :b .'
+kind = "entails"
+goal = ':a :q :b'
+
+[[case]]
+id = "together-class-of-properties"
+title = 'What is in a class below rdf:Property is a property'
+premise = ':Key rdfs:subClassOf rdf:Property . :p a :Key .'
+kind = "entails"
+goal = ':p rdfs:subPropertyOf :p'
+
+[[case]]
+id = "together-class-of-container-properties"
+title = 'What is in a class below rdfs:ContainerMembershipProperty is below rdfs:member'
+premise = ':Slot rdfs:subClassOf rdfs:ContainerMembershipProperty . :p a :Slot . :a :p :b .'
+kind = "entails"
+goal = ':a rdfs:member :b'
+
+[[case]]
+id = "together-domain-of-type"
+title = 'A domain for rdf:type itself holds for everything'
+premise = 'rdf:type rdfs:domain :Thing . :a :p :b .'
+kind = "entails"
+goal = ':b a :Thing'
+
+[[case]]
+id = "together-is-a-class"
+title = 'What something is in is a class'
+premise = ':a a :C .'
+kind = "entails"
+goal = ':C a rdfs:Class . :C rdfs:subClassOf rdfs:Resource'
+
+[[case]]
+id = "together-declarations"
+title = 'Domain, range and "below" say what is a property and what is a class'
+premise = ':p rdfs:subPropertyOf :q . :r rdfs:domain :C . :C rdfs:subClassOf :D .'
+kind = "entails"
+goal = ':p a rdf:Property . :q a rdf:Property . :r a rdf:Property . :C a rdfs:Class . :D a rdfs:Class'
+
+[[case]]
+id = "together-circle-of-classes"
+title = 'Classes in a circle have the same members'
+premise = ':C rdfs:subClassOf :D . :D rdfs:subClassOf :E . :E rdfs:subClassOf :C . :a a :E .'
+kind = "entails"
+goal = ':a a :C , :D . :D rdfs:subClassOf :C'
+
+[[case]]
+id = "together-triple-term-by-reifies"
+title = 'What rdf:reifies leads to is a proposition, also if it is only a name'
+versions = ["1.2"]
+premise = ':r rdf:reifies :x .'
+kind = "entails"
+goal = ':x a rdfs:Proposition'
+
+[[case]]
+id = "together-bridge-to-another-property"
+title = 'What holds for a property reaches a third one over the one between them'
+premise = ':p rdfs:subPropertyOf :q . :q rdfs:subPropertyOf :r ; rdfs:domain :C . :r rdfs:domain :C . :a :p :b .'
+kind = "entails"
+goal = ':a :r :b'
+
+# -------------------------------------------------------------------------------------- Facts that hold in every graph
+
+[[case]]
+id = "axioms-rdf"
+title = 'The axioms of RDF, with rdf:_1 for all of its kind'
+regime = "rdf"
+premise = ''
+kind = "entails"
+goal_axioms = "rdf"
+
+[[case]]
+id = "axioms-rdfs"
+title = 'The axioms of RDFS, with rdf:_1 for all of its kind'
+premise = ''
+kind = "entails"
+goal_axioms = "rdfs"
+
+[[case]]
+id = "axioms-new-in-rdf12"
+title = 'The axioms that RDF 1.2 adds'
+versions = ["1.2"]
+premise = ''
+kind = "entails"
+goal = 'rdf:reifies a rdf:Property ; rdfs:domain rdfs:Resource ; rdfs:range rdfs:Proposition . rdfs:Proposition rdfs:subClassOf rdfs:Resource'
+
+[[case]]
+id = "axioms-of-rdf12-not-in-rdf11"
+title = 'RDF 1.1 says nothing about rdf:reifies'
+versions = ["1.1"]
+premise = ''
+kind = "not-entails"
+goal = 'rdf:reifies a rdf:Property'
+
+[[case]]
+id = "axioms-container-property-only-asked"
+title = 'rdf:_937 is a property for the members of a container, although the graph does not have it'
+premise = ''
+kind = "entails"
+goal = 'rdf:_937 a rdfs:ContainerMembershipProperty'
+
+[[case]]
+id = "axioms-container-property-in-the-graph"
+title = 'What is a member number 937 is a member'
+premise = ':a rdf:_937 :b .'
+kind = "entails"
+goal = ':a rdfs:member :b'
+
+[[case]]
+id = "axioms-container-property-in-triple-term"
+title = 'rdf:_7 and rdf:_9 are such properties too if they only occur inside a triple term'
+versions = ["1.2"]
+premise = ':a :p <<( rdf:_7 rdf:_9 :b )>> .'
+kind = "entails"
+goal = 'rdf:_7 rdfs:subPropertyOf rdfs:member . rdf:_9 rdfs:subPropertyOf rdfs:member'
+
+[[case]]
+id = "axioms-no-number-zero"
+title = 'rdf:_0 is no property for the members of a container: they start at rdf:_1'
+regime = "rdf"
+premise = ''
+kind = "not-entails"
+goal = 'rdf:_0 a rdf:Property'
+
+[[case]]
+id = "axioms-no-number-with-a-zero-in-front"
+title = 'rdf:_01 is no property for the members of a container: the number has no zero in front'
+regime = "rdf"
+premise = ''
+kind = "not-entails"
+goal = 'rdf:_01 a rdf:Property'
+
+[[case]]
+id = "axioms-there-is-something"
+title = 'There is a resource, whatever the graph says'
+premise = ''
+kind = "entails"
+goal = '_:x a rdfs:Resource'
+
+[[case]]
+id = "axioms-no-property-by-asking"
+title = 'The goal asks whether :p is a property, but that does not make it one'
+premise = ''
+kind = "not-entails"
+goal = ':p a rdf:Property'
+
+# ------------------------------------------------------------------------------------------ Names that stand for something
+
+[[case]]
+id = "blank-two-names-for-one"
+title = 'Two blank nodes in the goal can be the same thing'
+regime = "simple"
+premise = ':a :p :b .'
+kind = "entails"
+goal = ':a :p _:x , _:y'
+
+[[case]]
+id = "blank-one-name-for-two"
+title = 'One blank node in the goal is one thing, and here two are needed'
+regime = "simple"
+premise = ':a :p :b . :c :p :d .'
+kind = "not-entails"
+goal = ':a :p _:x . :c :p _:x'
+
+[[case]]
+id = "blank-same-label-in-both"
+title = 'A label belongs to its own document: _:x in the goal is not _:x in the premise'
+regime = "simple"
+premise = ':a :p :b . _:x :q :c .'
+kind = "entails"
+goal = ':a :p _:x'
+
+[[case]]
+id = "blank-is-no-name"
+title = 'Something has the property, but nobody says that it is :b'
+regime = "simple"
+premise = ':a :p _:x .'
+kind = "not-entails"
+goal = ':a :p :b'
+
+[[case]]
+id = "blank-same-triple-term-twice"
+title = 'Two triple terms with the same parts are one thing'
+versions = ["1.2"]
+premise = ':a :p <<( :b :q :c )>> . :d :p <<( :b :q :c )>> .'
+kind = "entails"
+goal = ':a :p _:x . :d :p _:x . _:x a rdfs:Proposition'
+step = "general"
+
+[[case]]
+id = "blank-other-triple-terms"
+title = 'Two triple terms with other parts need not be one thing'
+versions = ["1.2"]
+premise = ':a :p <<( :b :q :c )>> . :d :p <<( :e :q :f )>> .'
+kind = "not-entails"
+goal = ':a :p _:x . :d :p _:x . _:x a rdfs:Proposition'
+
+[[case]]
+id = "blank-inner-is-not-outer"
+title = 'The inner triple term need not be the outer one'
+versions = ["1.2"]
+premise = ':a :p <<( :b :q <<( :c :r :d )>> )>> .'
+kind = "not-entails"
+goal = ':a :p <<( :b :q _:x )>> , _:x . _:x a rdfs:Proposition'
+
+# --------------------------------------------------------------------------------------------- Things that do not follow
+
+[[case]]
+id = "not-domain-of-a-wider-class"
+title = 'Every subject is in :D, but RDFS does not conclude from it that :D is a domain'
+premise = ':p rdfs:domain :C . :C rdfs:subClassOf :D .'
+kind = "not-entails"
+goal = ':p rdfs:domain :D'
+
+[[case]]
+id = "not-range-of-a-wider-class"
+title = 'Every value is in :D, but RDFS does not conclude from it that :D is a range'
+premise = ':p rdfs:range :C . :C rdfs:subClassOf :D .'
+kind = "not-entails"
+goal = ':p rdfs:range :D'
+
+[[case]]
+id = "not-domain-of-a-narrower-property"
+title = 'The same for a domain that a property below could take over'
+premise = ':p rdfs:subPropertyOf :q . :q rdfs:domain :C .'
+kind = "not-entails"
+goal = ':p rdfs:domain :C'
+
+[[case]]
+id = "not-member-of-a-narrower-class"
+title = 'What is in a class need not be in the classes below it'
+premise = ':C rdfs:subClassOf :D . :a a :D .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "not-a-narrower-property"
+title = 'What holds for a property need not hold for the properties below it'
+premise = ':p rdfs:subPropertyOf :q . :a :q :b .'
+kind = "not-entails"
+goal = ':a :p :b'
+
+[[case]]
+id = "not-domain-of-another-property"
+title = 'The domain says nothing about who has another property'
+premise = ':p rdfs:domain :C . :a :q :b .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "not-domain-for-the-value"
+title = 'The domain says nothing about the value'
+premise = ':p rdfs:domain :C . :a :p :b .'
+kind = "not-entails"
+goal = ':b a :C'
+
+[[case]]
+id = "not-range-for-the-subject"
+title = 'The range says nothing about the subject'
+premise = ':p rdfs:range :C . :a :p :b .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "not-the-same-domain-so-the-same-property"
+title = 'Two properties with the same domain, and nothing says that one is below the other'
+premise = ':p rdfs:subPropertyOf :q . :q rdfs:domain :C . :r rdfs:domain :C . :a :p :b .'
+kind = "not-entails"
+goal = ':a :r :b'
+
+[[case]]
+id = "not-every-name-is-a-property"
+title = 'A name is a resource, but nothing says that it is a property'
+premise = ':a :p :b .'
+kind = "not-entails"
+goal = ':a a rdf:Property'
+
+[[case]]
+id = "not-every-name-is-a-class"
+title = 'Nothing is in :C, so nothing says that it is a class'
+premise = ':C :p :b .'
+kind = "not-entails"
+goal = ':C a rdfs:Class'
+
+[[case]]
+id = "not-every-name-is-a-text"
+title = 'There are texts, but nothing says that :a is one'
+premise = ':a :p "x" .'
+kind = "not-entails"
+goal = ':a a xsd:string'
+
+[[case]]
+id = "not-equal-classes"
+title = 'Two classes with the same member need not be the same, and neither is below the other'
+premise = ':a a :C , :D .'
+kind = "not-entails"
+goal = ':C rdfs:subClassOf :D'
+
+[[case]]
+id = "not-rdfs-in-rdf"
+title = 'RDF without the S has no classes above classes'
+regime = "rdf"
+premise = ':C rdfs:subClassOf :D . :a a :C .'
+kind = "not-entails"
+goal = ':a a :D'
+
+[[case]]
+id = "not-rdf-in-simple"
+title = 'Simple entailment does not know that :p is a property'
+regime = "simple"
+premise = ':a :p :b .'
+kind = "not-entails"
+goal = ':p a rdf:Property'
+
+[[case]]
+id = "not-claimed-in-triple-term"
+title = 'A triple term says nothing about whether the triple is true'
+versions = ["1.2"]
+premise = ':a :p <<( :b :q :c )>> .'
+kind = "not-entails"
+goal = ':b :q :c'
+
+[[case]]
+id = "not-changed-inside-triple-term"
+title = ':q holds wherever :p holds, but the propositions are different ones'
+versions = ["1.2"]
+premise = ':p rdfs:subPropertyOf :q . :a :says <<( :b :p :c )>> .'
+kind = "not-entails"
+goal = ':a :says <<( :b :q :c )>>'
+
+[[case]]
+id = "not-domain-inside-triple-term"
+title = 'The triple is not true here, so the domain of its property says nothing about its subject'
+versions = ["1.2"]
+premise = ':p rdfs:domain :C . :a :says <<( :b :p :c )>> .'
+kind = "not-entails"
+goal = ':b a :C'
+
+[[case]]
+id = "not-from-a-statement-resource"
+title = 'A description of a triple with rdf:Statement does not make it true'
+premise = ':s a rdf:Statement ; rdf:subject :a ; rdf:predicate :p ; rdf:object :b .'
+kind = "not-entails"
+goal = ':a :p :b'
+
+# ----------------------------------------------------------------------------------------- Where the plain rules find too little
+
+[[case]]
+id = "beyond-one-text-two-places"
+title = 'The same text in two places is one thing. The plain rules give it two names'
+premise = ':a :p "x" . :b :q "x" .'
+kind = "entails"
+goal = ':a :p _:x . :b :q _:x . _:x a xsd:string'
+step = "general"
+
+[[case]]
+id = "beyond-property-without-a-name"
+title = 'A property without a name can have a domain. No fact can have it as its property, so the plain rules stop'
+premise = ':p rdfs:subPropertyOf _:q . _:q rdfs:domain :C . :a :p :b .'
+kind = "entails"
+goal = ':a a :C'
+step = "general"
+
+[[case]]
+id = "beyond-range-of-property-without-a-name"
+title = 'The same for a range'
+premise = ':p rdfs:subPropertyOf _:q . _:q rdfs:range :C . :a :p :b .'
+kind = "entails"
+goal = ':b a :C'
+step = "general"
+
+[[case]]
+id = "beyond-text-in-unknown-datatype"
+title = 'A literal is in the range whatever its datatype is. The plain rules cannot say it of an unknown datatype'
+premise = ':p rdfs:range :C . :a :p "x"^^:D .'
+kind = "entails"
+goal = ':a :p _:x . _:x a :C'
+step = "general"
+
+[[case]]
+id = "beyond-goal-has-the-literal"
+title = 'The value of 7 is in xsd:integer, and a goal can ask it of a thing that the premise does not have'
+regime = "rdf"
+versions = ["1.2"]
+premise = ':a :p <<( :b :q 7 )>> , 7 .'
+kind = "entails"
+datatypes = ["xsd:integer"]
+goal = ':a :p <<( :b :q _:x )>> , _:x . _:x a xsd:integer'
+step = "general"
+
+[[case]]
+id = "beyond-triple-term-as-subject"
+title = 'A triple term is a proposition, so it is in each class above it'
+versions = ["1.2"]
+premise = 'rdfs:Proposition rdfs:subClassOf :C . :a :p <<( :b :q :c )>> . :d :p <<( :b :q :c )>> .'
+kind = "entails"
+goal = ':a :p _:x . :d :p _:x . _:x a :C'
+step = "general"
+
+[[case]]
+id = "beyond-proposition-only-asked"
+title = 'There is a proposition for each subject, property and value, so also for a triple that the premise does not have'
+versions = ["1.2"]
+premise = ':p a rdf:Property . rdfs:Proposition rdfs:subClassOf rdf:Property . :a :rel :b .'
+kind = "entails"
+goal = ':a :rel _:x . _:y rdfs:subPropertyOf <<( _:x :p :c )>> . _:y a rdfs:Proposition'
+step = "general"
+
+[[case]]
+id = "beyond-proposition-about-a-proposition"
+title = 'And for a triple about such a proposition'
+versions = ["1.2"]
+premise = ':p a rdf:Property . rdfs:Proposition rdfs:subClassOf rdf:Property . :a :rel :b .'
+kind = "entails"
+goal = ':a :rel _:z . _:x rdfs:subPropertyOf <<( _:z :p :c )>> . _:x a rdfs:Proposition . _:y rdfs:subPropertyOf <<( _:x :p :d )>> . _:y a rdfs:Proposition'
+step = "general"
+
+[[case]]
+id = "beyond-proposition-with-unknown-property"
+title = 'Nothing says that :q is a property, so there need not be a proposition with it'
+versions = ["1.2"]
+premise = ':p a rdf:Property . rdfs:Proposition rdfs:subClassOf rdf:Property . :a :rel :b .'
+kind = "not-entails"
+goal = ':a :rel _:x . _:y rdfs:subPropertyOf <<( _:x :q :c )>> . _:y a rdfs:Proposition'
+
+[[case]]
+id = "beyond-triple-term-not-its-own-proof"
+title = 'The goal has a triple term with :q, but asking does not make :q a property'
+versions = ["1.2"]
+premise = 'rdfs:Resource rdfs:subClassOf rdfs:Class .'
+kind = "not-entails"
+goal = '_:x rdfs:subClassOf <<( :a :q :b )>>'
+
+[[case]]
+id = "beyond-triple-term-in-the-premise"
+title = 'With the triple term in the premise it does follow: every resource is a class here'
+versions = ["1.2"]
+premise = 'rdfs:Resource rdfs:subClassOf rdfs:Class . :s :claims <<( :a :q :b )>> .'
+kind = "entails"
+goal = '_:x rdfs:subClassOf <<( :a :q :b )>>'
+step = "general"
+
+# ------------------------------------------------------------------------------------------------ The values of datatypes
+
+[[case]]
+id = "value-two-texts-for-one-number"
+title = '"07" and "7" are the same whole number'
+regime = "rdf"
+datatypes = ["xsd:integer"]
+premise = ':a :p "07"^^xsd:integer .'
+kind = "entails"
+goal = ':a :p "7"^^xsd:integer'
+step = "values"
+
+[[case]]
+id = "value-of-unknown-datatype"
+title = 'Nobody knows xsd:integer here, so "07" and "7" are only different texts'
+regime = "rdf"
+premise = ':a :p "07"^^xsd:integer .'
+kind = "not-entails"
+goal = ':a :p "7"^^xsd:integer'
+
+[[case]]
+id = "value-in-a-wider-datatype"
+title = 'The value 7 of xsd:byte is a value of xsd:decimal too'
+regime = "rdf"
+datatypes = ["xsd:byte", "xsd:decimal"]
+premise = ':a :p "7"^^xsd:byte .'
+kind = "entails"
+goal = ':a :p "7.0"^^xsd:decimal . :a :p _:x . _:x a xsd:decimal'
+step = "values"
+
+[[case]]
+id = "value-in-a-narrower-datatype"
+title = 'The value 7 of xsd:integer is a value of xsd:byte'
+regime = "rdf"
+datatypes = ["xsd:byte", "xsd:integer"]
+premise = ':a :p 7 .'
+kind = "entails"
+goal = ':a :p _:x . _:x a xsd:byte'
+step = "values"
+
+[[case]]
+id = "value-too-large"
+title = '300 is no value of xsd:byte, which ends at 127'
+regime = "rdf"
+datatypes = ["xsd:byte", "xsd:integer"]
+premise = ':a :p 300 .'
+kind = "not-entails"
+goal = ':a :p _:x . _:x a xsd:byte'
+
+[[case]]
+id = "value-decimal-is-no-double"
+title = 'The numbers of xsd:decimal and of xsd:double are different values, also if they look the same'
+regime = "rdf"
+datatypes = ["xsd:decimal", "xsd:double"]
+premise = ':a :p "1"^^xsd:decimal .'
+kind = "not-entails"
+goal = ':a :p "1"^^xsd:double'
+
+[[case]]
+id = "value-zero-duration"
+title = 'No months and no seconds are the same duration'
+regime = "rdf"
+datatypes = ["xsd:dayTimeDuration", "xsd:yearMonthDuration"]
+premise = ':a :p "P0M"^^xsd:yearMonthDuration .'
+kind = "entails"
+goal = ':a :p "PT0S"^^xsd:dayTimeDuration'
+step = "values"
+
+[[case]]
+id = "value-wrong-text"
+title = '"x" is no whole number, so the graph is false'
+regime = "rdf"
+datatypes = ["xsd:integer"]
+premise = ':a :p "x"^^xsd:integer .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "value-wrong-text-of-unknown-datatype"
+title = 'Nobody knows xsd:integer here, so nothing is wrong with "x"'
+regime = "rdf"
+premise = ':a :p "x"^^xsd:integer .'
+kind = "consistent"
+
+[[case]]
+id = "value-wrong-text-in-triple-term"
+title = 'A wrong text inside a triple term makes the graph false too: the term stands for nothing'
+regime = "rdf"
+versions = ["1.2"]
+datatypes = ["xsd:byte"]
+premise = ':a :p <<( :b :q "300"^^xsd:byte )>> .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "value-wrong-text-in-the-goal"
+title = 'A goal with a wrong text is never true, so it does not follow from a graph without contradiction'
+regime = "rdf"
+datatypes = ["xsd:integer"]
+premise = ':a :p "7"^^xsd:integer .'
+kind = "not-entails"
+goal = ':a :p " 7 "^^xsd:integer'
+
+# --------------------------------------------------------------------------------------- Datatypes as classes
+
+[[case]]
+id = "datatype-range-with-language"
+title = 'A text with a language is no xsd:string, so the range makes the graph false. No other datatype is needed'
+premise = ':p rdfs:range xsd:string . :a :p "x"@en .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "datatype-range-fits"
+title = 'The value fits the range'
+datatypes = ["xsd:byte", "xsd:integer"]
+premise = ':p rdfs:range xsd:byte . :a :p 7 .'
+kind = "consistent"
+
+[[case]]
+id = "datatype-range-of-a-wider-property"
+title = '300 does not fit the range of the property above'
+datatypes = ["xsd:byte", "xsd:integer"]
+premise = ':p rdfs:subPropertyOf :q . :q rdfs:range xsd:byte . :a :p 300 .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "datatype-range-unknown"
+title = 'Nobody knows xsd:byte here, so 300 can be in it'
+datatypes = ["xsd:integer"]
+premise = ':p rdfs:range xsd:byte . :a :p 300 .'
+kind = "consistent"
+
+[[case]]
+id = "datatype-nothing-in-common"
+title = 'Nothing is a whole number and a truth value'
+datatypes = ["xsd:boolean", "xsd:integer"]
+premise = ':v a xsd:integer , xsd:boolean .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "datatype-nothing-in-common-by-range"
+title = 'The same if a range says one of the two'
+datatypes = ["xsd:boolean", "xsd:integer"]
+premise = ':p rdfs:range xsd:integer . :a :p :v . :v a xsd:boolean .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "datatype-something-in-common"
+title = 'xsd:byte and xsd:unsignedByte share the numbers from 0 to 127'
+datatypes = ["xsd:byte", "xsd:unsignedByte"]
+premise = ':v a xsd:byte , xsd:unsignedByte .'
+kind = "consistent"
+
+[[case]]
+id = "datatype-thing-in-a-wider-datatype"
+title = 'Each value of xsd:byte is a whole number, so this thing is one'
+datatypes = ["xsd:byte", "xsd:integer"]
+premise = ':v a xsd:byte .'
+kind = "entails"
+goal = ':v a xsd:integer'
+step = "values"
+
+[[case]]
+id = "datatype-two-make-a-third"
+title = 'What is in xsd:byte and in xsd:nonNegativeInteger is from 0 to 127, so it is in xsd:unsignedByte'
+datatypes = ["xsd:byte", "xsd:nonNegativeInteger", "xsd:unsignedByte"]
+premise = ':v a xsd:byte , xsd:nonNegativeInteger .'
+kind = "entails"
+goal = ':v a xsd:unsignedByte'
+step = "values"
+
+[[case]]
+id = "datatype-wrong-hierarchy"
+title = 'Not every whole number is a value of xsd:byte, so this is false'
+datatypes = ["xsd:byte", "xsd:integer"]
+premise = 'xsd:integer rdfs:subClassOf xsd:byte .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "datatype-right-hierarchy"
+title = 'Each value of xsd:byte is a whole number'
+datatypes = ["xsd:byte", "xsd:integer"]
+premise = 'xsd:byte rdfs:subClassOf xsd:integer .'
+kind = "consistent"
+
+[[case]]
+id = "datatype-hierarchy-is-not-given"
+title = 'Each value of xsd:byte is a whole number, but RDFS does not conclude "below" from having the same members'
+datatypes = ["xsd:byte", "xsd:integer"]
+premise = ''
+kind = "not-entails"
+goal = 'xsd:byte rdfs:subClassOf xsd:integer'
+
+[[case]]
+id = "datatype-value-reaches-a-class"
+title = 'The value 7 of xsd:byte is a whole number, and those are in :Number'
+datatypes = ["xsd:byte", "xsd:integer"]
+premise = 'xsd:integer rdfs:subClassOf :Number . :a :p "7"^^xsd:byte .'
+kind = "entails"
+goal = ':a :p _:x . _:x a :Number'
+step = "values"
+
+# ------------------------------------------------------------------------------ Datatypes with few values: one has to try them
+
+[[case]]
+id = "few-both-truth-values"
+title = ':a has both truth values, so it has :v, whichever that is'
+regime = "rdf"
+datatypes = ["xsd:boolean"]
+premise = ':a :p true , false . :v a xsd:boolean .'
+kind = "entails"
+goal = ':a :p :v'
+step = "cases"
+
+[[case]]
+id = "few-only-one-truth-value"
+title = ':a has only one of the truth values, and :v can be the other one'
+regime = "rdf"
+datatypes = ["xsd:boolean"]
+premise = ':a :p true . :v a xsd:boolean .'
+kind = "not-entails"
+goal = ':a :p :v'
+
+[[case]]
+id = "few-three-truth-values"
+title = 'Two of three truth values are the same, and each of them is linked to the next one'
+regime = "rdf"
+datatypes = ["xsd:boolean"]
+premise = ':x a xsd:boolean . :y a xsd:boolean . :z a xsd:boolean . :x :e :y . :y :e :z . :z :e :x .'
+kind = "entails"
+goal = '_:v :e _:v'
+step = "cases"
+
+[[case]]
+id = "few-two-truth-values"
+title = 'Two truth values can be different'
+regime = "rdf"
+datatypes = ["xsd:boolean"]
+premise = ':x a xsd:boolean . :y a xsd:boolean . :x :e :y . :y :e :x .'
+kind = "not-entails"
+goal = '_:v :e _:v'
+
+[[case]]
+id = "few-zero-duration"
+title = 'Only the duration zero is in both datatypes, so :v is that one'
+regime = "rdf"
+datatypes = ["xsd:dayTimeDuration", "xsd:yearMonthDuration"]
+premise = ':v a xsd:dayTimeDuration , xsd:yearMonthDuration . :a :p :v .'
+kind = "entails"
+goal = ':a :p "PT0S"^^xsd:dayTimeDuration'
+step = "cases"
+
+[[case]]
+id = "few-only-zero"
+title = 'Only 0 is in both datatypes, so :v is 0'
+regime = "rdf"
+datatypes = ["xsd:nonNegativeInteger", "xsd:nonPositiveInteger"]
+premise = ':v a xsd:nonNegativeInteger , xsd:nonPositiveInteger . :a :p :v .'
+kind = "entails"
+goal = ':a :p "0"^^xsd:nonNegativeInteger'
+step = "cases"
+
+[[case]]
+id = "few-negative-or-not"
+title = 'A whole number is negative or not, and in both cases :v is in :C'
+datatypes = ["xsd:integer", "xsd:negativeInteger", "xsd:nonNegativeInteger"]
+premise = 'xsd:negativeInteger rdfs:subClassOf :C . xsd:nonNegativeInteger rdfs:subClassOf :C . :v a xsd:integer .'
+kind = "entails"
+goal = ':v a :C'
+step = "cases"
+
+[[case]]
+id = "few-negative-or-positive"
+title = ':v can be 0, which is neither negative nor positive'
+datatypes = ["xsd:integer", "xsd:negativeInteger", "xsd:positiveInteger"]
+premise = 'xsd:negativeInteger rdfs:subClassOf :C . xsd:positiveInteger rdfs:subClassOf :C . :v a xsd:integer .'
+kind = "not-entails"
+goal = ':v a :C'

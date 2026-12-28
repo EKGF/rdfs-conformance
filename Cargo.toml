@@ -1,0 +1,38 @@
+[package]
+name = "rdfs-conformance"
+description = "Conformance suites for RDF and RDFS entailment: the tests of the W3C for RDF 1.1 and 1.2, and a case for each rule"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99.1"
+# The code and our own cases are MIT (LICENSE). The package also holds tests of the W3C under its 3-clause BSD licence, see
+# suites/w3c-rdf11-semantics/LICENSE and suites/w3c-rdf12-semantics/LICENSE.
+license = "MIT AND BSD-3-Clause"
+repository = "https://github.com/EKGF/rdfs-conformance"
+homepage = "https://ekgf.org/rdfs-conformance/"
+readme = "README.md"
+keywords = ["rdf", "rdfs", "conformance", "entailment", "w3c"]
+categories = ["development-tools::testing"]
+include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md"]
+# The release gate. It is closed: nothing can be released or published.
+# `publish = ["crates-io"]` opens it. See CONTRIBUTING.md.
+publish = false
+
+[dependencies]
+# From the folder next to this one until it is published. The release gate refuses the path.
+# It is a branch of conformance-core, with the recognized datatypes of a check. The path becomes ../conformance-core
+# when they are on its main.
+conformance-core = { version = ">=0.0.0, <0.1.0", path = "../conformance-core-terms", features = ["drafts"] }
+
+[dev-dependencies]
+# Another reader of Turtle, to check our conversions. The crate itself does not use it.
+oxttl = { version = "0.2", features = ["rdf-12"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.rust]
+warnings = "deny"
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

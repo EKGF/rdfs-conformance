@@ -1,0 +1,1 @@
+<http://example.com/ns#a1> <http://example.com/ns#p1> <<( _:b0 <http://example.com/ns#b> _:b0 )>> .

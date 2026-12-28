@@ -1,0 +1,3 @@
+<http://example.org/v> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#dayTimeDuration> .
+<http://example.org/v> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#yearMonthDuration> .
+<http://example.org/a> <http://example.org/p> <http://example.org/v> .

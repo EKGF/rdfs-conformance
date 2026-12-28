@@ -1,0 +1,4 @@
+<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .
+<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/a> .
+<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/p> .
+<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <http://example.org/b> .
