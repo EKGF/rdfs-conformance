@@ -110,5 +110,7 @@ A product that applies the rules as the specification lists them does not find e
 
 ## Licence
 
-The code and our own cases: [MIT](https://github.com/EKGF/rdfs-conformance/blob/main/LICENSE). The tests of the W3C and the files made from them: the W3C 3-clause BSD License, see
-`NOTICE.txt` and `LICENSE` in their folders in `suites/`.
+- **The code and our own cases:** [MIT](https://github.com/EKGF/rdfs-conformance/blob/main/LICENSE).
+- **The texts: this page, `CONTRIBUTING.md` and the pages in `docs/`:** [CC BY-SA 4.0](https://github.com/EKGF/rdfs-conformance/blob/main/LICENSE-CC-BY-SA-4.0.txt). The examples of code in them are MIT too, so
+  you can copy them into your product.
+- **The tests of the W3C and the files made from them:** the W3C 3-clause BSD License. See `NOTICE.txt` and `LICENSE` in their folders in `suites/`.
