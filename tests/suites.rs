@@ -146,7 +146,7 @@ async fn the_suites_are_whole() {
     is_whole(
         &EntailmentSuite::rules().unwrap(),
         "rdfs-rules",
-        126,
+        149,
     )
     .await;
 }
@@ -234,11 +234,11 @@ async fn the_rules_have_cases_for_both_versions() {
     );
     assert_eq!(
         checks(Regime::Rdf, old).await,
-        expected([25, 1, 15, 9])
+        expected([43, 4, 27, 15])
     );
     assert_eq!(
         checks(Regime::Rdf, new).await,
-        expected([30, 2, 20, 9])
+        expected([50, 4, 33, 15])
     );
     assert_eq!(
         checks(Regime::Rdfs, old).await,

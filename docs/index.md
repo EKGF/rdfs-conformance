@@ -14,7 +14,7 @@ that sort. This repository has questions about them, with the right answers, so 
 | --- | --- | --- |
 | `w3c-rdf11-semantics` | 48 tests for RDF 1.1 | [The W3C's tests](w3c.md) |
 | `w3c-rdf12-semantics` | 29 tests for what is new in the draft of RDF 1.2 | [The W3C's tests](w3c.md) |
-| `rdfs-rules` | 126 cases for each rule, for what the rules do not find, and for what does not follow | [Our own](cases.md) |
+| `rdfs-rules` | 149 cases for each rule, for what the rules do not find, and for what does not follow | [Our own](cases.md) |
 
 A product in Rust uses the crate `rdfs-conformance`; [its documentation](https://docs.rs/rdfs-conformance) has an example. For products in
 other languages, [`conformance-core`](https://ekgf.org/conformance-core/) has a protocol. It reads the same folders.

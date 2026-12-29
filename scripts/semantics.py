@@ -153,7 +153,7 @@ class Closure:
                 return term
             if self.step >= Step.VALUES and term[2] in self.setting.datatypes:
                 try:
-                    return value(term)
+                    return value(term, self.setting.version)
                 except IllTyped:
                     raise Contradiction from None
             # In RDF 1.2 the case of a language tag is no part of the literal.
@@ -172,6 +172,8 @@ class Closure:
         # RDF 1.1 has no pattern for it, but its semantic conditions say it too: these datatypes have values.
         if self.uses('rdfD1a') and (self.setting.version == '1.2' or self.step >= Step.VALUES):
             facts |= {(('blank', f'some {name[1]}'), TYPE, name) for name in names}
+        if self.is_rdf and self.step >= Step.VALUES:
+            facts |= self.shared_values()
         if self.uses('rdfs1'):
             facts |= {(name, TYPE, DATATYPE) for name in names}
         if self.uses('rdfs4'):
@@ -180,6 +182,19 @@ class Closure:
             facts.add((('blank', 'some proposition'), TYPE, PROPOSITION))
         if self.uses('rdfD1') and self.step >= Step.GENERAL:
             facts |= {self.typed(term) for term in self.asked if self.is_recognized(term)}
+        return facts
+
+    def shared_values(self) -> set[tuple]:
+        """A thing in all the datatypes that the goal asks of one blank node, if these share a value."""
+        facts = set()
+        for node in {fact[0] for fact in self.goal if fact[0][0] == 'goal'}:
+            names = sorted(kind for thing, relation, kind in self.goal if thing == node and relation == TYPE and kind in self.spaces)
+            shared = self.spaces[names[0]] if names else None
+            for name in names[1:]:
+                shared = shared and shared.shared(self.spaces[name])
+            # With one datatype this is what rdfD1a says, so it stays away if that rule does.
+            if shared and (len(names) > 1 or self.without is None):
+                facts |= {(('blank', f'some value of {names}'), TYPE, name) for name in names}
         return facts
 
     def uses(self, rule: str) -> bool:

@@ -21,6 +21,15 @@ The suite `rdfs-rules` has small graphs with one question each. The start of the
 | `datatype-` | Datatypes as classes, such as a whole number that is also a truth value |
 | `few-` | Things that can have only a few values, so that one can try each |
 
+A few notes about the cases with `value-`:
+
+- **Datatypes:** A product chooses which datatypes it recognizes. So each check names them, and then the specification says what their values are.
+  A product that does not recognize one can answer "unsupported".
+- **The same value, not only an equal one:** One moment with two time zone offsets is equal, but it is two values. `NaN` is the other way
+  around: it is not equal to itself, but it is one value.
+- **RDF 1.1 and RDF 1.2:** They differ in the characters that a text can have. RDF 1.1 refers to XML 1.0, and RDF 1.2 to XML 1.1. The
+  character U+0001 is only allowed in the second one, and U+0000 in none.
+
 Each case with a goal also asks whether its premise is free of contradictions. From a contradiction follows everything, so a product that sees one
 everywhere would pass without this.
 
@@ -65,6 +74,9 @@ each case, `cases.toml` says which step finds it first, and the program compares
 The choice of the cases never comes from a product either: **the text decides whether there is a case, never what a product can do.** If the
 text settles an answer, a case belongs here, also if no product that we know passes it. A product that fails it can say so in its list of
 known failures, with the reason. If the text leaves the answer open, there is no case, also if all products agree.
+
+For the cases about values there is a second way: `scripts/tests/test_value_cases.py` compares most of them with what Python's own library makes
+of the same texts. It also builds a mistake into the proof for each of them, such as rounding twice, and shows that the case finds it.
 
 For "entails" and "inconsistent" that is a proof. For the other two it only says that nothing was found, and the title gives the reason.
 

@@ -848,6 +848,196 @@ premise = ':a :p "7"^^xsd:integer .'
 kind = "not-entails"
 goal = ':a :p " 7 "^^xsd:integer'
 
+[[case]]
+id = "value-true-and-1"
+title = 'true and 1 are one truth value'
+regime = "rdf"
+datatypes = ["xsd:boolean"]
+premise = ':a :p "1"^^xsd:boolean .'
+kind = "entails"
+goal = ':a :p "true"^^xsd:boolean'
+step = "values"
+
+[[case]]
+id = "value-hex-capitals"
+title = 'Hexadecimal digits mean the same in small letters and in capitals'
+regime = "rdf"
+datatypes = ["xsd:hexBinary"]
+premise = ':a :p "0a"^^xsd:hexBinary .'
+kind = "entails"
+goal = ':a :p "0A"^^xsd:hexBinary'
+step = "values"
+
+[[case]]
+id = "value-base64-with-a-space"
+title = 'A space between the characters of xsd:base64Binary says nothing'
+regime = "rdf"
+datatypes = ["xsd:base64Binary"]
+premise = ':a :p "AA =="^^xsd:base64Binary .'
+kind = "entails"
+goal = ':a :p "AA=="^^xsd:base64Binary'
+step = "values"
+
+[[case]]
+id = "value-hex-is-no-base64"
+title = 'The same byte is another value in xsd:hexBinary and in xsd:base64Binary'
+regime = "rdf"
+datatypes = ["xsd:base64Binary", "xsd:hexBinary"]
+premise = ':a :p "00"^^xsd:hexBinary .'
+kind = "not-entails"
+goal = ':a :p "AA=="^^xsd:base64Binary'
+
+[[case]]
+id = "value-address-is-no-text"
+title = 'The values of xsd:anyURI are no values of xsd:string, also if they look the same'
+regime = "rdf"
+datatypes = ["xsd:anyURI"]
+premise = ':a :p "a"^^xsd:anyURI .'
+kind = "not-entails"
+goal = ':a :p "a"'
+
+[[case]]
+id = "value-token-is-a-text"
+title = 'xsd:token has some of the values of xsd:string'
+regime = "rdf"
+datatypes = ["xsd:token"]
+premise = ':a :p "a"^^xsd:token .'
+kind = "entails"
+goal = ':a :p "a"'
+step = "values"
+
+[[case]]
+id = "value-year-is-12-months"
+title = 'A year is 12 months'
+regime = "rdf"
+datatypes = ["xsd:duration"]
+premise = ':a :p "P1Y"^^xsd:duration .'
+kind = "entails"
+goal = ':a :p "P12M"^^xsd:duration'
+step = "values"
+
+[[case]]
+id = "value-day-is-24-hours"
+title = 'A day is 24 hours'
+regime = "rdf"
+datatypes = ["xsd:duration"]
+premise = ':a :p "P1D"^^xsd:duration .'
+kind = "entails"
+goal = ':a :p "PT24H"^^xsd:duration'
+step = "values"
+
+[[case]]
+id = "value-month-is-not-30-days"
+title = 'A month is no number of days'
+regime = "rdf"
+datatypes = ["xsd:duration"]
+premise = ':a :p "P1M"^^xsd:duration .'
+kind = "not-entails"
+goal = ':a :p "P30D"^^xsd:duration'
+
+[[case]]
+id = "value-time-zone-zero"
+title = 'Z and +00:00 are the same time zone offset'
+regime = "rdf"
+datatypes = ["xsd:dateTime"]
+premise = ':a :p "2000-01-01T12:00:00Z"^^xsd:dateTime .'
+kind = "entails"
+goal = ':a :p "2000-01-01T12:00:00+00:00"^^xsd:dateTime'
+step = "values"
+
+[[case]]
+id = "value-end-of-the-day"
+title = '24:00:00 is the start of the next day'
+regime = "rdf"
+datatypes = ["xsd:dateTime"]
+premise = ':a :p "2000-01-01T24:00:00"^^xsd:dateTime .'
+kind = "entails"
+goal = ':a :p "2000-01-02T00:00:00"^^xsd:dateTime'
+step = "values"
+
+[[case]]
+id = "value-other-time-zone"
+title = 'One moment with two time zone offsets is equal, but it is two values'
+regime = "rdf"
+datatypes = ["xsd:dateTime"]
+premise = ':a :p "2000-01-01T12:00:00Z"^^xsd:dateTime .'
+kind = "not-entails"
+goal = ':a :p "2000-01-01T13:00:00+01:00"^^xsd:dateTime'
+
+[[case]]
+id = "value-without-time-zone"
+title = 'A time without a time zone offset is another value than one with the offset zero'
+regime = "rdf"
+datatypes = ["xsd:dateTime"]
+premise = ':a :p "2000-01-01T12:00:00"^^xsd:dateTime .'
+kind = "not-entails"
+goal = ':a :p "2000-01-01T12:00:00Z"^^xsd:dateTime'
+
+[[case]]
+id = "value-not-a-number"
+title = 'NaN is not equal to itself, but it is one value'
+regime = "rdf"
+datatypes = ["xsd:double"]
+premise = ':a :p "NaN"^^xsd:double . :b :q "NaN"^^xsd:double .'
+kind = "entails"
+goal = ':a :p _:x . :b :q _:x'
+
+[[case]]
+id = "value-too-far-below-zero"
+title = 'A number below the least one is minus infinity'
+regime = "rdf"
+datatypes = ["xsd:double", "xsd:float"]
+premise = ':a :p "-1E400"^^xsd:double . :b :p "-1E400"^^xsd:float .'
+kind = "entails"
+goal = ':a :p "-INF"^^xsd:double . :b :p "-INF"^^xsd:float'
+step = "values"
+
+[[case]]
+id = "value-float-rounded-once"
+title = 'A number becomes the nearest value of xsd:float. By way of xsd:double it would become 1'
+regime = "rdf"
+datatypes = ["xsd:float"]
+premise = ':a :p "1.0000000596046447753907"^^xsd:float .'
+kind = "entails"
+goal = ':a :p "1.0000001"^^xsd:float'
+step = "values"
+
+[[case]]
+id = "value-xml-attributes"
+title = 'The attributes of an XML element have no order'
+regime = "rdf"
+versions = ["1.2"]
+datatypes = ["rdf:XMLLiteral"]
+premise = ':a :p "<b c=\"1\" d=\"2\">x</b>"^^rdf:XMLLiteral .'
+kind = "entails"
+goal = ':a :p "<b d=\"2\" c=\"1\">x</b>"^^rdf:XMLLiteral'
+step = "values"
+
+[[case]]
+id = "value-character-zero"
+title = 'No text of XML can have the character U+0000, so the literal has no value'
+regime = "rdf"
+premise = ':a :p "\u0000" .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "value-character-one-in-rdf11"
+title = 'RDF 1.1 asks for the characters of XML 1.0, and U+0001 is none'
+regime = "rdf"
+versions = ["1.1"]
+premise = ':a :p "\u0001" .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "value-character-one-in-rdf12"
+title = 'RDF 1.2 asks for the characters of XML 1.1, and U+0001 is one'
+regime = "rdf"
+versions = ["1.2"]
+premise = ':a :p "\u0001" .'
+kind = "consistent"
+
 # --------------------------------------------------------------------------------------- Datatypes as classes
 
 [[case]]
@@ -901,6 +1091,34 @@ title = 'xsd:byte and xsd:unsignedByte share the numbers from 0 to 127'
 datatypes = ["xsd:byte", "xsd:unsignedByte"]
 premise = ':v a xsd:byte , xsd:unsignedByte .'
 kind = "consistent"
+
+[[case]]
+id = "datatype-date-is-no-year"
+title = 'Nothing is a date and a year: the values of two primitive datatypes have nothing in common'
+regime = "rdf"
+datatypes = ["xsd:date", "xsd:gYear"]
+premise = ':v a xsd:date , xsd:gYear .'
+kind = "inconsistent"
+step = "values"
+
+[[case]]
+id = "datatype-shared-value-exists"
+title = 'There are numbers in xsd:byte and xsd:unsignedByte, whatever the graph says'
+regime = "rdf"
+datatypes = ["xsd:byte", "xsd:unsignedByte"]
+premise = ':a :p :b .'
+kind = "entails"
+goal = '_:x a xsd:byte , xsd:unsignedByte'
+step = "values"
+
+[[case]]
+id = "datatype-shared-value-does-not-exist"
+title = 'No number is negative and not negative, so nothing says that there is one'
+regime = "rdf"
+datatypes = ["xsd:negativeInteger", "xsd:nonNegativeInteger"]
+premise = ':a :p :b .'
+kind = "not-entails"
+goal = '_:x a xsd:negativeInteger , xsd:nonNegativeInteger'
 
 [[case]]
 id = "datatype-thing-in-a-wider-datatype"

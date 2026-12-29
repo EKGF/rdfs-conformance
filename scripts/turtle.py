@@ -29,6 +29,11 @@ class _Recorder(rdflib.Graph):
         return super().add(triple)
 
 
+def _written(character: str) -> str:
+    is_control = character < ' ' or character == '\x7f'
+    return ESCAPES.get(character, f'\\u{ord(character):04X}' if is_control else character)
+
+
 def _of_rdflib(term) -> tuple:
     if isinstance(term, rdflib.URIRef):
         return ('iri', str(term))
@@ -77,7 +82,7 @@ def convert(turtle: bytes, base: str | None, rdf: str) -> bytes:
             case ('triple', *parts):
                 return f'<<( {" ".join(map(text, parts))} )>>'
         _, value, datatype, language, direction = term
-        quoted = '"' + ''.join(ESCAPES.get(c, c) for c in value) + '"'
+        quoted = '"' + ''.join(map(_written, value)) + '"'
         if language:
             return f'{quoted}@{language}' + (f'--{direction}' if direction else '')
         return quoted if datatype == XSD + 'string' else f'{quoted}^^<{datatype}>'

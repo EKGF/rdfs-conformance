@@ -1876,6 +1876,47 @@
       ]
     },
     {
+      "id": "datatype-date-is-no-year",
+      "name": "datatype-date-is-no-year",
+      "iri": null,
+      "title": "Nothing is a date and a year: the values of two primitive datatypes have nothing in common",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatype-date-is-no-year/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3d4e7c66630232850fd7599eab1f719446a5feb240cd9bfee29430ebc257940a",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatype-date-is-no-year/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#date",
+            "http://www.w3.org/2001/XMLSchema#gYear"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "datatype-hierarchy-is-not-given",
       "name": "datatype-hierarchy-is-not-given",
       "iri": null,
@@ -2224,6 +2265,150 @@
           "recognized_datatypes": [
             "http://www.w3.org/2001/XMLSchema#byte",
             "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatype-shared-value-does-not-exist",
+      "name": "datatype-shared-value-does-not-exist",
+      "iri": null,
+      "title": "No number is negative and not negative, so nothing says that there is one",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatype-shared-value-does-not-exist/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6122c800688ab1fd2c4beb2ae57f39c378990141066d273dec41634b2dd4805a",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/datatype-shared-value-does-not-exist/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "45193b25ba4adffd370536c2ba1b06a5ef94f94e6b734b3bccd8cd9f0f85b4ea",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatype-shared-value-does-not-exist/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#negativeInteger",
+            "http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "datatype-shared-value-does-not-exist/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#negativeInteger",
+            "http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "datatype-shared-value-exists",
+      "name": "datatype-shared-value-exists",
+      "iri": null,
+      "title": "There are numbers in xsd:byte and xsd:unsignedByte, whatever the graph says",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/datatype-shared-value-exists/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6122c800688ab1fd2c4beb2ae57f39c378990141066d273dec41634b2dd4805a",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/datatype-shared-value-exists/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "7caf551ea83ce41aa05a6231b7dc625ad7ec07206b0a38a4f655b977932ffcee",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "datatype-shared-value-exists/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#byte",
+            "http://www.w3.org/2001/XMLSchema#unsignedByte"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "datatype-shared-value-exists/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#byte",
+            "http://www.w3.org/2001/XMLSchema#unsignedByte"
           ],
           "errata": [],
           "corrected": null
@@ -7349,6 +7534,326 @@
       ]
     },
     {
+      "id": "value-address-is-no-text",
+      "name": "value-address-is-no-text",
+      "iri": null,
+      "title": "The values of xsd:anyURI are no values of xsd:string, also if they look the same",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-address-is-no-text/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a34b3e44a382f35f22b307da8e871dc422dfc38aaa538f935217cb441fe26fc3",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-address-is-no-text/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2deac3dc3ca301300b912310a666ebf59c6abd4f38874a421904d10106c37853",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-address-is-no-text/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#anyURI"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-address-is-no-text/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#anyURI"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-base64-with-a-space",
+      "name": "value-base64-with-a-space",
+      "iri": null,
+      "title": "A space between the characters of xsd:base64Binary says nothing",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-base64-with-a-space/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0f5cbdce4168c88532624aee463e1a9cb7d220f82af788e0f5e63b6612b7a9e5",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-base64-with-a-space/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b3850c4874e8b1e120c5f408c3a3b0e0d39fb4ecd9dcc7b64a562790448c1315",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-base64-with-a-space/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#base64Binary"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-base64-with-a-space/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#base64Binary"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-character-one-in-rdf11",
+      "name": "value-character-one-in-rdf11",
+      "iri": null,
+      "title": "RDF 1.1 asks for the characters of XML 1.0, and U+0001 is none",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-character-one-in-rdf11/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "400dcefefcd945552d9fb4646d3b873a26edb4355205c5a42b5ffc03f282db00",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-character-one-in-rdf11/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-character-one-in-rdf12",
+      "name": "value-character-one-in-rdf12",
+      "iri": null,
+      "title": "RDF 1.2 asks for the characters of XML 1.1, and U+0001 is one",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-character-one-in-rdf12/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "400dcefefcd945552d9fb4646d3b873a26edb4355205c5a42b5ffc03f282db00",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-character-one-in-rdf12/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-character-zero",
+      "name": "value-character-zero",
+      "iri": null,
+      "title": "No text of XML can have the character U+0000, so the literal has no value",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-character-zero/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b095016c208c99b9c4ab00245b943140ba8813d658ead09175b17233b3344686",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-character-zero/inconsistent",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-day-is-24-hours",
+      "name": "value-day-is-24-hours",
+      "iri": null,
+      "title": "A day is 24 hours",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-day-is-24-hours/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c257fc57dd32ee0b68d0fc831542789c321cd5367a4e3a3f52f7c0afc8fb6bad",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-day-is-24-hours/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b983580ec876ecf04c73bc662cb9c8df517aa6625e54cc8ebd5eb73414ba91dc",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-day-is-24-hours/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#duration"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-day-is-24-hours/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#duration"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "value-decimal-is-no-double",
       "name": "value-decimal-is-no-double",
       "iri": null,
@@ -7414,6 +7919,288 @@
           "recognized_datatypes": [
             "http://www.w3.org/2001/XMLSchema#decimal",
             "http://www.w3.org/2001/XMLSchema#double"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-end-of-the-day",
+      "name": "value-end-of-the-day",
+      "iri": null,
+      "title": "24:00:00 is the start of the next day",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-end-of-the-day/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b782d246c44fd9ee8508180155034b4c615e50efc6479c17e0803621e1d39444",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-end-of-the-day/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2c39435a82bfefc5b372f979ffd8945cdcdfa7b7e2de01df5879cc391bd2097d",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-end-of-the-day/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#dateTime"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-end-of-the-day/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#dateTime"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-float-rounded-once",
+      "name": "value-float-rounded-once",
+      "iri": null,
+      "title": "A number becomes the nearest value of xsd:float. By way of xsd:double it would become 1",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-float-rounded-once/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "96fb8274b11b7e8689e9b767620d7b4adb8590efc8d2138e009b5a2d37e0f528",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-float-rounded-once/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0d038a4446ce354d7e8c058ab8a931df0c517f905ecda2e56ec4f481cbf73a1f",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-float-rounded-once/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#float"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-float-rounded-once/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#float"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-hex-capitals",
+      "name": "value-hex-capitals",
+      "iri": null,
+      "title": "Hexadecimal digits mean the same in small letters and in capitals",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-hex-capitals/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "353d2413afe4b9ed09b1cf46f4a35b630e188cd799b27305b6980dd4eb4adb62",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-hex-capitals/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "58a6bfdcc33d61c21b12e87faa24b38f0fc2e66f0f6d0e40ab4ccee80575e7b8",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-hex-capitals/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#hexBinary"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-hex-capitals/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#hexBinary"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-hex-is-no-base64",
+      "name": "value-hex-is-no-base64",
+      "iri": null,
+      "title": "The same byte is another value in xsd:hexBinary and in xsd:base64Binary",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-hex-is-no-base64/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "04ac7cae058ca01268320520138b422264260868691a73b2b835e39695e70237",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-hex-is-no-base64/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b3850c4874e8b1e120c5f408c3a3b0e0d39fb4ecd9dcc7b64a562790448c1315",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-hex-is-no-base64/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#base64Binary",
+            "http://www.w3.org/2001/XMLSchema#hexBinary"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-hex-is-no-base64/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#base64Binary",
+            "http://www.w3.org/2001/XMLSchema#hexBinary"
           ],
           "errata": [],
           "corrected": null
@@ -7565,6 +8352,146 @@
       ]
     },
     {
+      "id": "value-month-is-not-30-days",
+      "name": "value-month-is-not-30-days",
+      "iri": null,
+      "title": "A month is no number of days",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-month-is-not-30-days/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "479772b8659fb6c63d382bf5cf539e14df87946fd0a725acd0114f73bd712883",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-month-is-not-30-days/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b64f4b40cd3a6195c732d301eef8760ce743a28e22c8b1d2d56301d4593cbb78",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-month-is-not-30-days/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#duration"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-month-is-not-30-days/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#duration"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-not-a-number",
+      "name": "value-not-a-number",
+      "iri": null,
+      "title": "NaN is not equal to itself, but it is one value",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-not-a-number/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a9dab10d811dfdc1b6f8d0fd123dfe244001d1c2a5dae1acb2db9fef9b8c2079",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-not-a-number/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5277db1d12b25fab2f85848d9695e05544b8ff2ccfc9fde09d6c932e1d56ec76",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-not-a-number/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#double"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-not-a-number/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#double"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "value-of-unknown-datatype",
       "name": "value-of-unknown-datatype",
       "iri": null,
@@ -7625,6 +8552,288 @@
             "rdf12-rdf-entailment"
           ],
           "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-other-time-zone",
+      "name": "value-other-time-zone",
+      "iri": null,
+      "title": "One moment with two time zone offsets is equal, but it is two values",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-other-time-zone/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4e0a1cd106f896e149a0b8f9b58b1361f0f9c03fe8b74e2fe698f93699fbfad8",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-other-time-zone/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "af9fff007a57405ffaf3e34806a7a362d54cb07b5a2c8848fac9534d77b9d7d9",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-other-time-zone/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#dateTime"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-other-time-zone/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#dateTime"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-time-zone-zero",
+      "name": "value-time-zone-zero",
+      "iri": null,
+      "title": "Z and +00:00 are the same time zone offset",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-time-zone-zero/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4e0a1cd106f896e149a0b8f9b58b1361f0f9c03fe8b74e2fe698f93699fbfad8",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-time-zone-zero/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4d3ab6eab35e28135e78badb0dd56656c460c639a7fbc5e772d4f987e03e2d6f",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-time-zone-zero/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#dateTime"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-time-zone-zero/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#dateTime"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-token-is-a-text",
+      "name": "value-token-is-a-text",
+      "iri": null,
+      "title": "xsd:token has some of the values of xsd:string",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-token-is-a-text/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "41c823c11c5557ea62068d6460ced795ee9efe875d669bd2918af0c8e12d5035",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-token-is-a-text/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2deac3dc3ca301300b912310a666ebf59c6abd4f38874a421904d10106c37853",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-token-is-a-text/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#token"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-token-is-a-text/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#token"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-too-far-below-zero",
+      "name": "value-too-far-below-zero",
+      "iri": null,
+      "title": "A number below the least one is minus infinity",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-too-far-below-zero/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a1d1fa8528052796b0b06a45780927fb560d038b293a6b312643f132a73e3c11",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-too-far-below-zero/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6651c164f72c19e85869652cbf3af843196302c34ac1863d85b831dc367b8c00",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-too-far-below-zero/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#double",
+            "http://www.w3.org/2001/XMLSchema#float"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-too-far-below-zero/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#double",
+            "http://www.w3.org/2001/XMLSchema#float"
+          ],
           "errata": [],
           "corrected": null
         }
@@ -7703,6 +8912,76 @@
       ]
     },
     {
+      "id": "value-true-and-1",
+      "name": "value-true-and-1",
+      "iri": null,
+      "title": "true and 1 are one truth value",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-true-and-1/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "252a6151a276a0c4e44c2d88422f945f96de1b5426d7a4c4e8ee1ad748f5e8b3",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-true-and-1/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3d0255171e4b9860b7ffce26f9ad67647239f2f13adfe066785a5e988f169a54",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-true-and-1/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#boolean"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-true-and-1/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#boolean"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "value-two-texts-for-one-number",
       "name": "value-two-texts-for-one-number",
       "iri": null,
@@ -7766,6 +9045,76 @@
           ],
           "recognized_datatypes": [
             "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-without-time-zone",
+      "name": "value-without-time-zone",
+      "iri": null,
+      "title": "A time without a time zone offset is another value than one with the offset zero",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-without-time-zone/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "e7c2f9e51b044fd3f6264efb5a28902a10e278a2d7c83cdb5834a16131d47f76",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-without-time-zone/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4e0a1cd106f896e149a0b8f9b58b1361f0f9c03fe8b74e2fe698f93699fbfad8",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-without-time-zone/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#dateTime"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-without-time-zone/not-entails",
+          "kind": "not-entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#dateTime"
           ],
           "errata": [],
           "corrected": null
@@ -7953,6 +9302,142 @@
             "rdf12-rdf-entailment"
           ],
           "recognized_datatypes": [],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-xml-attributes",
+      "name": "value-xml-attributes",
+      "iri": null,
+      "title": "The attributes of an XML element have no order",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-xml-attributes/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "164e4f6f1e6299b510c4a08a8df4754d1008f101ad10081db84279074da8382e",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-xml-attributes/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c209ce1e1a75da453b4f3938061791c26e21898ab390adfc7f11aa5112f60476",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-xml-attributes/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-xml-attributes/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral"
+          ],
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "value-year-is-12-months",
+      "name": "value-year-is-12-months",
+      "iri": null,
+      "title": "A year is 12 months",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "premise",
+          "path": "cases/value-year-is-12-months/premise.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "7fb9166f8dc05dfec075bd3aa5905f9a4966adde4c1fe490e04f08ca318b737b",
+          "derived_from": null
+        },
+        {
+          "name": "goal",
+          "path": "cases/value-year-is-12-months/goal.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a5d382962eaa483a84f3ed4dfc10219ddea1947a3fde7ef2ed9ec9cc88095048",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "value-year-is-12-months/consistent",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#duration"
+          ],
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "value-year-is-12-months/entails",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "goal",
+          "goal_alternatives": [],
+          "profiles": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "semantics": [
+            "rdf11-rdf-entailment",
+            "rdf12-rdf-entailment"
+          ],
+          "recognized_datatypes": [
+            "http://www.w3.org/2001/XMLSchema#duration"
+          ],
           "errata": [],
           "corrected": null
         }

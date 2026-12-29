@@ -16,7 +16,7 @@ Your product depends on this crate, as a development dependency. This crate depe
 | --- | --- |
 | `EntailmentSuite::w3c_rdf11()` | The 48 tests of the W3C for RDF 1.1. Their results are right for RDF 1.2 too |
 | `EntailmentSuite::w3c_rdf12()` | The 29 tests of the W3C for what is new in the draft of RDF 1.2, mostly triple terms |
-| `EntailmentSuite::rules()` | 126 cases of our own: each rule, what the rules do not find, and what does not follow |
+| `EntailmentSuite::rules()` | 149 cases of our own: each rule, what the rules do not find, and what does not follow |
 
 `checks(regime, version)` selects the checks for one level of meaning:
 

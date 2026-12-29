@@ -5,10 +5,12 @@ are here; another one is an error and not a guess.
 """
 from __future__ import annotations
 
+import base64
 import json
 import math
 import re
 from dataclasses import dataclass, replace
+from datetime import date
 from fractions import Fraction
 from typing import ClassVar
 from xml.etree import ElementTree
@@ -21,6 +23,17 @@ WHOLE = {
     'int': (-2**31, 2**31 - 1), 'short': (-2**15, 2**15 - 1), 'byte': (-128, 127),
     'unsignedLong': (0, 2**64 - 1), 'unsignedInt': (0, 2**32 - 1), 'unsignedShort': (0, 2**16 - 1), 'unsignedByte': (0, 255),
 }
+# Char of XML 1.0 for RDF 1.1, and of XML 1.1 for RDF 1.2.
+CHARACTERS = {
+    '1.1': re.compile('[\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]*'),
+    '1.2': re.compile('[\x01-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]*'),
+}
+DAY = r'(-?(?:[1-9][0-9]{3,}|0[0-9]{3}))-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])'
+ZONE = r'(?:(Z)|([+-])(0[0-9]|1[0-3]|14):([0-5][0-9]))?'
+TIME = r'T(?:([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9](?:\.[0-9]+)?)|(24:00:00(?:\.0+)?))'
+B64 = '[A-Za-z0-9+/] ?'
+BASE64 = re.compile(f'(?:(?:{B64}){{4}})*(?:(?:{B64}){{3}}[A-Za-z0-9+/]|(?:{B64}){{2}}[AEIMQUYcgkosw048] ?=|{B64}[AQgw] ?= ?=)?')
+TOKENS = re.compile(r'(?:[^ \t\n\r]+(?: [^ \t\n\r]+)*)?')
 FLOATING = re.compile(r'[+-]?(\d+(\.\d*)?|\.\d+)([Ee][+-]?\d+)?')
 
 
@@ -37,7 +50,7 @@ def _round(number: Fraction, bits: int, least: int, most: int) -> tuple[int, int
     """The nearest m * 2**e with |m| < 2**bits, ties to even m, as floatPtRound says. None is infinity."""
     if number == 0:
         return (0, 0)
-    exponent = max(least, math.floor(math.log2(number.numerator) - math.log2(number.denominator)) - bits)
+    exponent = max(least, math.floor(math.log2(abs(number.numerator)) - math.log2(number.denominator)) - bits)
     while abs(number) / Fraction(2)**exponent >= 2**bits:
         exponent += 1
     whole = round(number / Fraction(2)**exponent)
@@ -91,35 +104,73 @@ def _json(text: str) -> tuple:
 
 
 def _xml(text: str) -> tuple:
+    """The nodes of the text, as isEqualNode compares them: the attributes of an element have no order."""
+    if re.search(r'<[!?]|<[^>]*:', text):
+        raise NotImplementedError('comments, instructions, CDATA and names with a prefix or namespace')
     try:
-        ElementTree.fromstring(f'<x>{text}</x>')
+        root = ElementTree.fromstring(f'<x>{text}</x>')
     except ElementTree.ParseError:
         raise IllTyped from None
-    return ('value', 'XMLLiteral', text)
+
+    def inside(node: ElementTree.Element) -> tuple:
+        elements = ((child.tag, frozenset(child.attrib.items()), inside(child), child.tail or '') for child in node)
+        return (node.text or '', *elements)
+    return ('value', 'XMLLiteral', inside(root))
 
 
 def _duration(text: str, name: str) -> tuple:
-    sign, body = (-1, text[1:]) if text.startswith('-') else (1, text)
-    if name == 'yearMonthDuration':
-        match = re.fullmatch(r'P(?=.)(?:(\d+)Y)?(?:(\d+)M)?', body)
-        _check(match)
-        years, months = (int(part or 0) for part in match.groups())
-        return ('value', 'duration', sign * (12 * years + months), Fraction(0))
-    match = re.fullmatch(r'P(?=.)(?:(\d+)D)?(?:T(?=.)(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?', body)
+    """A whole number of months, and a number of seconds."""
+    months, days = r'(?:(\d+)Y)?(?:(\d+)M)?', r'(?:(\d+)D)?(?:T(?=.)(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?'
+    match = re.fullmatch(rf'(-?)P(?=.){months}{days}', text)
     _check(match)
-    days, hours, minutes, seconds = (Fraction(part or 0) for part in match.groups())
-    return ('value', 'duration', 0, sign * (((days * 24 + hours) * 60 + minutes) * 60 + seconds))
+    sign, *parts = match.groups()
+    _check(name != 'yearMonthDuration' or not any(parts[2:]) and 'T' not in text)
+    _check(name != 'dayTimeDuration' or not any(parts[:2]))
+    year, month, day, hour, minute, second = (Fraction(part or 0) for part in parts)
+    factor = -1 if sign else 1
+    return ('value', 'duration', factor * (12 * year + month), factor * (((day * 24 + hour) * 60 + minute) * 60 + second))
 
 
-def value(literal: tuple) -> tuple:
+def _moment(text: str) -> tuple:
+    """The day and second of an xsd:dateTime as it is written, and its time zone offset in minutes or None. The offset is a part of
+    the value."""
+    match = re.fullmatch(DAY + TIME + ZONE, text)
+    _check(match)
+    year, month, day, hour, minute, second, end, utc, sign, *offset = match.groups()
+    if not 1 <= int(year) <= 9998:
+        raise NotImplementedError(f'the year {year}')
+    try:
+        days = date(int(year), int(month), int(day)).toordinal()
+    except ValueError:
+        raise IllTyped from None
+    seconds = Fraction(24 * 3600) if end else Fraction(second) + 60 * (int(minute) + 60 * int(hour))
+    zone = 0 if utc else (-1 if sign == '-' else 1) * (60 * int(offset[0]) + int(offset[1])) if sign else None
+    _check(zone is None or abs(zone) <= 14 * 60)
+    return ('value', 'dateTime', days * 24 * 3600 + seconds, zone)
+
+
+def value(literal: tuple, version: str = '1.2') -> tuple:
     """The value of a literal whose datatype is recognized."""
     _, text, datatype, language, direction = literal
     if language:
         # The tag in small letters, as the semantic conditions for literals say.
         return ('value', 'dirLangString' if direction else 'langString', text, language.lower(), direction)
     name = datatype.removeprefix(XSD)
-    if name == 'string':
-        return ('value', 'string', text)
+    if name in ('string', 'token'):
+        _check(CHARACTERS[version].fullmatch(text))
+        found = ('value', 'string', text)
+        _check(Space.of(datatype).has(found))
+        return found
+    if name == 'anyURI':
+        return ('value', 'anyURI', text)
+    if name == 'hexBinary':
+        _check(re.fullmatch('(?:[0-9a-fA-F]{2})*', text))
+        return ('value', 'hexBinary', bytes.fromhex(text))
+    if name == 'base64Binary':
+        _check(BASE64.fullmatch(text))
+        return ('value', 'base64Binary', base64.b64decode(text.replace(' ', '')))
+    if name == 'dateTime':
+        return _moment(text)
     if name == 'boolean':
         _check(text in ('true', 'false', '1', '0'))
         return ('value', 'boolean', text in ('true', '1'))
@@ -133,7 +184,7 @@ def value(literal: tuple) -> tuple:
         return ('value', 'decimal', Fraction(text))
     if name in ('float', 'double'):
         return _floating(text, name)
-    if name in ('yearMonthDuration', 'dayTimeDuration'):
+    if name in ('duration', 'yearMonthDuration', 'dayTimeDuration'):
         return _duration(text, name)
     if datatype == RDF + 'JSON':
         return _json(text)
@@ -150,6 +201,8 @@ class Space:
     whole: bool = False
     low: int | None = None
     high: int | None = None
+    # Only for strings: whether each space stands between two other characters.
+    tokens: bool = False
     # Only for durations: whether there can be months, and seconds.
     months: bool = True
     seconds: bool = True
@@ -162,11 +215,14 @@ class Space:
         name = datatype.removeprefix(XSD).removeprefix(RDF)
         if name in WHOLE:
             return cls('decimal', True, *WHOLE[name])
+        if name == 'token':
+            return cls('string', tokens=True)
         if name == 'yearMonthDuration':
             return cls('duration', seconds=False)
         if name == 'dayTimeDuration':
             return cls('duration', months=False)
-        if name in ('string', 'boolean', 'decimal', 'float', 'double', 'langString', 'dirLangString', 'XMLLiteral', 'JSON'):
+        if name in ('string', 'boolean', 'decimal', 'float', 'double', 'langString', 'dirLangString', 'XMLLiteral', 'JSON',
+                    'duration', 'dateTime', 'date', 'gYear', 'hexBinary', 'base64Binary', 'anyURI'):
             return cls(name)
         raise NotImplementedError(f'the value space of {datatype}')
 
@@ -177,6 +233,8 @@ class Space:
             return False
         if self.kind == 'duration':
             return (self.months or found[2] == 0) and (self.seconds or found[3] == 0)
+        if self.kind == 'string':
+            return not self.tokens or bool(TOKENS.fullmatch(found[2]))
         if self.kind != 'decimal':
             return True
         number = found[2]
@@ -197,8 +255,8 @@ class Space:
         low, high = max(lows, default=None), min(highs, default=None)
         if low is not None and high is not None and low > high:
             return None
-        return Space(self.kind, self.whole or other.whole, low, high, self.months and other.months,
-                     self.seconds and other.seconds)
+        return Space(self.kind, self.whole or other.whole, low, high, self.tokens or other.tokens,
+                     self.months and other.months, self.seconds and other.seconds)
 
     def within(self, other: Space) -> bool:
         return self.shared(other) == self

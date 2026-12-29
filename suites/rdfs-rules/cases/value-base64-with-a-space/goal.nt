@@ -1,0 +1,1 @@
+<http://example.org/a> <http://example.org/p> "AA=="^^<http://www.w3.org/2001/XMLSchema#base64Binary> .
