@@ -62,6 +62,10 @@ From the specifications, and not from a product. `sources/rdfs-rules` has their 
 datatypes, and nothing else. It works in four steps: the plain rules, the rules with everything as subject or property, the values of literals, and trying each value. For
 each case, `cases.toml` says which step finds it first, and the program compares that.
 
+The choice of the cases never comes from a product either: **the text decides whether there is a case, never what a product can do.** If the
+text settles an answer, a case belongs here, also if no product that we know passes it. A product that fails it can say so in its list of
+known failures, with the reason. If the text leaves the answer open, there is no case, also if all products agree.
+
 For "entails" and "inconsistent" that is a proof. For the other two it only says that nothing was found, and the title gives the reason.
 
 RDFS-Plus is not here. Several products have rules with that name, but no specification says what they are.

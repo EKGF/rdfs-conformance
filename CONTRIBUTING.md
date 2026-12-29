@@ -33,6 +33,7 @@ The first two have the option `--check`: change nothing, and fail if something d
 ## Rules
 
 - A case says what is right by the specification, and never what a product does.
+- The text decides whether there is a case, never what a product can do. So never leave out a case because a product fails it, also if that product is ours.
 - A case that says "it does not follow" gives the reason in its title.
 - Never change a file of the W3C. If a test is wrong, add an erratum with evidence. First look at the issues of `w3c/rdf-tests`.
 - Suites keep a checksum of each document. So Git never changes line ends here; see `.gitattributes`.
